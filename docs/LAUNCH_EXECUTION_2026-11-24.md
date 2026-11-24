@@ -34,6 +34,10 @@ Validation: build and lint passed before the collection regression run. The 145-
 
 ## Remaining gates
 
+Observed final deployment gate: attempted Redeploy of commit 57068f1 in Production with the latest Production settings and no build cache. Vercel required the owner's current authenticator code (Verify Your Identity). No code was supplied during this increment; production publishing and subsequent Google/Bing verification were not completed. No security setting was weakened. The branch preview https://discover-burgas-7f4df5fqx-rosens-projects-b07dae08.vercel.app/bg was opened in the owner's signed-in browser and the north-coast selector was verified to update its stops, transport label and route URL. Unauthenticated HTTP access receives Vercel's login page; this preview is not the unrestricted production site.
+
+Trustpilot is a possible alternative directory: its official onboarding requires business details, a phone contact and final acceptance of business terms, followed by domain verification when the email does not match the domain. These details/acceptance have not been supplied; no Trustpilot profile has been created. Reference: https://help.trustpilot.com/s/article/Claim-your-business-profile?language=en_US
+
 1. Publish the latest tested commit with Production environment values; verify the main domain's actual /api/version and metadata.
 2. Click Verify in Google/Bing, then submit the live /sitemap.xml and record acceptance. Submission does not guarantee indexing.
 3. Test real Analytics collection after visitor opt-in and confirm GA4 retention/advertising settings; do not report data collection active before observing it.
