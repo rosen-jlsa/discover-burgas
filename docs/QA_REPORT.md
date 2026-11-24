@@ -1,5 +1,16 @@
 # QA report
 
+## Scroll storytelling — 24 November 2026
+
+- `npm run lint`: passed after implementation. Production build passed with TypeScript checking and 62 generated pages.
+- `npm test`: 18 passed across 9 files, including the new continuous/reversible four-stage timeline tests.
+- Dedicated walkthrough browser suite: 20 passed at 375, 390, 768, 1024 and 1440px (21.3 seconds). Includes forward/reverse stages, intermediate crossfade, fast jumps, retained image nodes, stable height, uncut links, release, keyboard, emulated touch/wheel, reduced motion, landscape and an isolated SSR/no-JavaScript fixture.
+- Final complete browser regression suite: 136 passed, 29 intentionally skipped (1.1 minutes), including the existing accessibility, map, QR, favorites and offline tests. No failures remained in this run.
+- Visual inspection found a clipped museum CTA at 375px; reduced the photo height and added an explicit link-bounds check before the successful suite.
+- The initial full-page no-JavaScript experiment exposed the existing streamed route Loading boundary. The final test isolates the section; full-site JavaScript-free delivery is not claimed. An intermediate-opacity test was also changed to await the animation frame rather than read before it ran.
+- Actual screenshots: `screenshots/journey-v2`. No physical-device, Safari, FPS or field performance result is claimed.
+
+
 ## Final palette, CSP and accessibility hardening — 16 November 2026
 
 Replaced the former green accent system with the original Discover Burgas violet–magenta–cyan stage palette across public pages, maps, route/demo experiences, PWA metadata and application icons. QR output remains high-contrast black and white. Fixed the development-only React `eval()` console error by generating environment-aware CSP: local development permits the React diagnostic capability, while production continues to reject `unsafe-eval`.

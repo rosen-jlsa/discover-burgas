@@ -58,6 +58,8 @@ export function MotionEffects() {
 
     const nodes = document.querySelectorAll<HTMLElement>(targets.join(","));
     nodes.forEach((node, index) => {
+      // The pinned walkthrough owns its transforms; reveal transforms break sticky layout.
+      if (node.closest(".journey-v2")) return;
       node.classList.add("motion-reveal");
       node.style.setProperty("--motion-order", String(index % 5));
       observer.observe(node);

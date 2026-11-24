@@ -12,6 +12,8 @@ This repository is an independent competition prototype. It does not claim endor
 
 ## Preview
 
+The four-step phone walkthrough now uses continuous, reversible scroll storytelling with a static reduced-motion fallback. See [implementation and validation](docs/SCROLL_STORYTELLING.md) and [actual stage screenshots](screenshots/journey-v2/).
+
 The live demo uses a bright, product-led presentation inspired by the layout and storytelling rhythm of modern app launch sites: concise promise, a real mobile-place preview, restrained spectral motion, and spacious feature sections. Discover Burgas keeps its own writing, heritage photography, data, and brand. The design rules are in [docs/DESIGN_DIRECTION.md](docs/DESIGN_DIRECTION.md).
 
 | Home — desktop | Home — mobile |
