@@ -28,8 +28,8 @@ export function useStudioMotion(root:RefObject<HTMLDivElement|null>,paused:boole
     track.element.dataset.entered=String(current+innerHeight>track.start+60);
     if(track.element.id==="ds-start"){
      for(const face of faces){const hidden=enabled&&(progress<Number(face.dataset.from)||progress>Number(face.dataset.to));face.inert=hidden;face.setAttribute("aria-hidden",String(hidden));}
-     if(cover)cover.style.zIndex=progress>.20?"1":"15";
-     leaves.forEach((leaf,i)=>{leaf.style.zIndex=progress>.42+i*.22?String(i+2):String(10-i);});
+     if(cover){cover.style.zIndex=progress>.20?"1":"15";cover.style.setProperty("--depth",progress>.20?"0px":"12px");}
+     leaves.forEach((leaf,i)=>{const depth=progress>.42+i*.22?i+2:10-i;leaf.style.zIndex=String(depth);leaf.style.setProperty("--depth",`${depth}px`);});
     }
    }
    if(Math.abs(target-current)>.15||Math.abs(pointerX-x)>.005||Math.abs(pointerY-y)>.005)request();

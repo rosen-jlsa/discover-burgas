@@ -71,6 +71,9 @@ test("scroll opens the cover, reveals a real place and the shelf drifts with pau
  await expect.poll(()=>firstPage.evaluate(el=>(el as HTMLElement).inert)).toBe(false);
  await expect(firstPage.getByRole("link",{name:/Виж мястото/})).toHaveAttribute("href",/\/bg\/places\//);
  await page.screenshot({path:`screenshots/studio/${testInfo.project.name}-book-open.png`});
+ await page.locator(".ds-opening").evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY+(el.clientHeight-innerHeight)*.46,behavior:"instant"}));
+ await expect.poll(()=>page.locator(".sb-leaf-0").evaluate(el=>(el as HTMLElement).style.getPropertyValue("--depth"))).toBe("2px");
+ await page.screenshot({path:`screenshots/studio/${testInfo.project.name}-book-guide.png`});
  const shelf=page.locator(".ds-books");await shelf.scrollIntoViewIfNeeded();await page.mouse.move(0,0);
  await expect.poll(()=>shelf.evaluate(el=>el.scrollLeft)).toBeGreaterThan(5);
  await page.getByRole("button",{name:"Спри движението",exact:true}).click();
