@@ -4,6 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 test("discovery studio books open real records, search, filter and close accessibly",async({page},testInfo)=>{
  await page.goto("/bg/preview");
  await expect(page.getByRole("heading",{level:1})).toContainText("БУРГАС");
+ await page.locator(".ds-billboard-scene").evaluate(el=>Promise.all(el.getAnimations().map(animation=>animation.finished)));
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.screenshot({path:`screenshots/studio/${testInfo.project.name}-hero.png`});
  const library=page.locator("#ds-library");await library.scrollIntoViewIfNeeded();
@@ -34,6 +35,30 @@ test("discovery studio books open real records, search, filter and close accessi
  await page.screenshot({path:`screenshots/studio/${testInfo.project.name}-books.png`});
  const audit=await new AxeBuilder({page}).include(".discovery-studio").withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();
  expect(audit.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))).toEqual([]);
+});
+
+test("visible motion runs on arrival and scroll advances the pinned scenes",async({page})=>{
+ await page.emulateMedia({reducedMotion:"no-preference"});await page.goto("/bg/preview");
+ const root=page.locator(".discovery-studio");await expect(root).toHaveAttribute("data-motion","on");
+ await page.locator(".ds-billboard-scene").evaluate(el=>Promise.all(el.getAnimations().map(animation=>animation.finished)));
+ const floating=page.locator(".ds-billboard-float");
+ const start=await floating.evaluate(el=>getComputedStyle(el).transform);
+ await expect.poll(()=>floating.evaluate(el=>getComputedStyle(el).transform)).not.toBe(start);
+ const board=page.locator(".ds-billboard");const initial=await board.evaluate(el=>getComputedStyle(el).transform);
+ await page.locator(".ds-opening").evaluate(el=>window.scrollTo(0,el.getBoundingClientRect().top+scrollY+(el.clientHeight-innerHeight)*.5));
+ await expect.poll(()=>page.locator(".ds-opening").evaluate(el=>Number(getComputedStyle(el).getPropertyValue("--scene")))).toBeGreaterThan(.45);
+ expect(await board.evaluate(el=>getComputedStyle(el).transform)).not.toBe(initial);
+ expect(Math.abs((await page.locator(".ds-opening-stage").boundingBox())!.y)).toBeLessThan(3);
+ await page.locator(".ds-chapters").evaluate(el=>window.scrollTo(0,el.getBoundingClientRect().top+scrollY+(el.clientHeight-innerHeight)*.6));
+ await expect.poll(()=>page.locator(".ds-chapters").evaluate(el=>Number(getComputedStyle(el).getPropertyValue("--scene")))).toBeGreaterThan(.55);
+ const moved=await page.locator(".ds-chapters-rail").evaluate(el=>new DOMMatrix(getComputedStyle(el).transform).m41);
+ expect(moved).toBeLessThan(-100);
+ await page.getByRole("button",{name:"Спри анимациите",exact:false}).click();
+ await expect(root).toHaveAttribute("data-motion","off");
+ await expect(page.getByRole("button",{name:"Пусни анимациите",exact:false})).toHaveAttribute("aria-pressed","false");
+ const book=page.locator(".ds-book").first();await book.scrollIntoViewIfNeeded();await book.click();
+ await expect(page.getByRole("dialog")).toBeVisible();
+ expect(await page.getByRole("dialog").evaluate(el=>getComputedStyle(el).opacity)).toBe("1");
 });
 
 test("English preview and reduced motion remain usable",async({page})=>{

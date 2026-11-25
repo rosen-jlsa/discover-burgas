@@ -49,3 +49,22 @@ Screenshots from actual Playwright rendering are in `screenshots/studio/` and `s
 - Automated accessibility findings were corrected: header labels over the dark library and muted phone-tab labels in the separate beta.
 
 This does not establish pixel parity with the references, complete WCAG compliance, physical smartphone QR testing, complete regional business coverage or a production deployment. The previews use the existing backend/content loader; the local browser suite selects the manifest backend for repeatable tests.
+
+## Motion revision — 25 November 2026
+
+The first preview understated the reference's motion. Its mobile billboard rule also replaced the scroll transform with a static angle. The revision replaces this with observable scene choreography:
+
+- Header and introductory text enter on load; the dimensional billboard rises into view over 1.8 seconds and then gently floats.
+- The opening is pinned for a 270svh scroll track. Scroll rotates, enlarges and moves the billboard while the intro and information stamp fade.
+- Oversized manifesto typography and chrome-style decorative symbols move independently.
+- Three full-screen editorial chapters advance horizontally across a 340svh native vertical scroll track, with a progress line and real story/map/route links.
+- An oval image expands into a panorama, followed by a continuous typography ribbon.
+- The book carousel rotates over 38 seconds. Modal openings unfold in perspective.
+- A fixed motion toggle stops movement and exposes the chapters as a normal vertical document. Reduced-motion preferences receive the same readable alternative automatically.
+- Touch devices no longer receive the mouse hover lift that could move a book away during a tap. Modal information stays visible with animations paused.
+
+`useStudioMotion.ts` caches section geometry, uses a ResizeObserver for layout changes, and updates CSS scene properties through requestAnimationFrame. It does not intercept wheels, touch scrolling, browser navigation or write scroll positions. The capture script's scroll automation is for recording only.
+
+Executed after the revision: production build passed; full lint passed, followed by a clean targeted lint after the final edit; all 15 studio browser tests passed at five widths. The new tests compare actual transform matrices over time and after scroll, verify the pinned scene position, and check modal visibility after pausing. A recorded run reported no page errors.
+
+Run `node scripts/capture-studio-motion.mjs` with the preview running on port 3001 (or set PREVIEW_URL). It captures actual browser frames to `screenshots/studio/motion-preview.webm` and scene PNGs. This is an implemented motion adaptation, not a claim that the original agency's 3D assets or every original transition has been reproduced identically.
