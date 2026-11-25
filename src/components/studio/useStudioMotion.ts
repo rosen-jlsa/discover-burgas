@@ -8,6 +8,9 @@ export function useStudioMotion(root:RefObject<HTMLDivElement|null>,paused:boole
   const preference=matchMedia("(prefers-reduced-motion: reduce)");
   let frame=0,active=true,current=window.scrollY,target=window.scrollY,pointerX=0,pointerY=0,x=0,y=0;
   let tracks:{element:HTMLElement;start:number;length:number;pin:boolean}[]=[];
+  const faces=Array.from(element.querySelectorAll<HTMLElement>("[data-book-face]"));
+  const leaves=Array.from(element.querySelectorAll<HTMLElement>(".sb-leaf"));
+  const cover=element.querySelector<HTMLElement>(".sb-cover");
   const clamp=(v:number)=>Math.max(0,Math.min(1,v));
   const measure=()=>{
    tracks=Array.from(element.querySelectorAll<HTMLElement>("[data-motion-track]")).map(node=>({element:node,start:node.getBoundingClientRect().top+scrollY,length:node.offsetHeight,pin:node.hasAttribute("data-motion-pin")}));
@@ -23,6 +26,11 @@ export function useStudioMotion(root:RefObject<HTMLDivElement|null>,paused:boole
     const progress=track.pin?clamp((current-track.start)/Math.max(1,track.length-innerHeight)):clamp((current+innerHeight-track.start)/(track.length+innerHeight));
     track.element.style.setProperty("--scene",enabled?progress.toFixed(5):"0");
     track.element.dataset.entered=String(current+innerHeight>track.start+60);
+    if(track.element.id==="ds-start"){
+     for(const face of faces){const hidden=enabled&&(progress<Number(face.dataset.from)||progress>Number(face.dataset.to));face.inert=hidden;face.setAttribute("aria-hidden",String(hidden));}
+     if(cover)cover.style.zIndex=progress>.20?"1":"15";
+     leaves.forEach((leaf,i)=>{leaf.style.zIndex=progress>.42+i*.22?String(i+2):String(10-i);});
+    }
    }
    if(Math.abs(target-current)>.15||Math.abs(pointerX-x)>.005||Math.abs(pointerY-y)>.005)request();
   };

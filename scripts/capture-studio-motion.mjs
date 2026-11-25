@@ -15,15 +15,19 @@ const scrollThrough=async(selector,fraction)=>{
  for(let step=1;step<=40;step++){await page.evaluate(top=>window.scrollTo({top,behavior:"instant"}),start+(destination-start)*step/40);await page.waitForTimeout(35);}
  await page.waitForTimeout(800);
 };
-await scrollThrough(".ds-opening",.45);
+await scrollThrough(".ds-opening",.24);
 await page.screenshot({path:`${directory}/motion-billboard.png`});
+await scrollThrough(".ds-opening",.46);
+await page.screenshot({path:`${directory}/motion-book-guide.png`});
+await scrollThrough(".ds-opening",.68);
+await scrollThrough(".ds-opening",.93);
 await scrollThrough(".ds-manifesto",.4);
 await scrollThrough(".ds-chapters",.5);
 await page.screenshot({path:`${directory}/motion-chapter.png`});
 await scrollThrough(".ds-chapters",.92);
 await scrollThrough(".ds-panorama",.7);
 await page.screenshot({path:`${directory}/motion-panorama.png`});
-await page.locator(".ds-carousel-window").scrollIntoViewIfNeeded();
+await page.locator(".ds-books").scrollIntoViewIfNeeded();
 await page.mouse.move(5,5);await page.waitForTimeout(2500);
 const video=page.video();await context.close();
 await video.saveAs(`${directory}/motion-preview.webm`);

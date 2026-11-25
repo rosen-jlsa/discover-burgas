@@ -68,3 +68,17 @@ The first preview understated the reference's motion. Its mobile billboard rule 
 Executed after the revision: production build passed; full lint passed, followed by a clean targeted lint after the final edit; all 15 studio browser tests passed at five widths. The new tests compare actual transform matrices over time and after scroll, verify the pinned scene position, and check modal visibility after pausing. A recorded run reported no page errors.
 
 Run `node scripts/capture-studio-motion.mjs` with the preview running on port 3001 (or set PREVIEW_URL). It captures actual browser frames to `screenshots/studio/motion-preview.webm` and scene PNGs. This is an implemented motion adaptation, not a claim that the original agency's 3D assets or every original transition has been reproduced identically.
+
+## Opening book and shelf revision
+
+This revision supersedes the initial billboard and rotating duplicate carousel described above.
+
+- The studio palette now uses the requested coral `#FF3D19`, peach `#FF8A75`, ink `#030616` and paper `#ECECEC`. Alpha variants provide shadows and shading; documentary photographs retain their original colours.
+- The homepage opens with a closed hardback. A 420svh native scroll track opens the cover, turns three double-sided leaves and reveals a final map CTA. Each leaf presents an existing landmark with its licensed photograph, description and actual detail-page link.
+- The reverse sides illustrate scanning a demonstration QR sign, reading a sourced story and continuing with navigation. These miniature phone animations are explanations, not a live camera scanner.
+- Page stacks, inset spine shading, perspective transforms, page edges and layered contact/drop shadows establish depth. Inactive page links are inert; reduced motion exposes the content as a normal card document.
+- The lower catalogue is now a horizontal shelf with larger covers, spines, page edges and shadows. The duplicate carousel is removed. Native touch/trackpad scrolling and previous/next controls are available.
+- The shelf drifts at approximately 25 CSS pixels per second and reverses at its ends. Hover, keyboard focus, the pause controls and reduced-motion preferences stop automatic movement. Arrow-button interaction also pauses it. Mouse movement tilts the pointed book; touch devices retain stable tap targets.
+- Search/filter changes reconnect the shelf animation, including recovery from an empty result.
+
+Verification: production build and targeted ESLint passed. All 20 studio Playwright tests passed across 375, 390, 768, 1024 and 1440 px. Tests now verify a real page link after opening the cover, observable automatic shelf displacement and its pause state, in addition to the previous discovery, modal, language, reduced-motion and automated accessibility checks. Updated captures include `*-book-open.png` and `*-shelf.png`.

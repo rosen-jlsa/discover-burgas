@@ -10,11 +10,6 @@ test("discovery studio books open real records, search, filter and close accessi
  const library=page.locator("#ds-library");await library.scrollIntoViewIfNeeded();
  await library.getByRole("button",{name:"Спри движението"}).click();
  await expect(library.getByRole("button",{name:"Пусни движението"})).toHaveAttribute("aria-pressed","true");
- await library.locator(".ds-carousel-window").scrollIntoViewIfNeeded();
- await library.locator(".ds-carousel-window").screenshot({path:`screenshots/studio/${testInfo.project.name}-carousel.png`});
- await library.locator(".ds-orbit-book").first().click();
- await expect(page.getByRole("dialog")).toBeVisible();
- await page.keyboard.press("Escape");
  await library.getByRole("searchbox").fill("Fabric");
  await expect(library.locator(".ds-book")).toHaveCount(1);
  await library.locator(".ds-book").click();
@@ -66,4 +61,20 @@ test("English preview and reduced motion remain usable",async({page})=>{
  await expect(page.getByRole("heading",{level:1})).toContainText("BURGAS");
  expect(await page.locator(".ds-books li").first().evaluate(el=>getComputedStyle(el).animationName)).toBe("none");
  await expect(page.locator(".ds-qr img")).toHaveAttribute("src",/api\/qr\/archaeological-museum/);
+});
+
+test("scroll opens the cover, reveals a real place and the shelf drifts with pause",async({page},testInfo)=>{
+ await page.emulateMedia({reducedMotion:"no-preference"});await page.goto("/bg/preview");
+ await expect(page.locator(".discovery-studio")).toHaveAttribute("data-motion","on");
+ await page.locator(".ds-opening").evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY+(el.clientHeight-innerHeight)*.24,behavior:"instant"}));
+ const firstPage=page.locator(".sb-front").first();
+ await expect.poll(()=>firstPage.evaluate(el=>(el as HTMLElement).inert)).toBe(false);
+ await expect(firstPage.getByRole("link",{name:/Виж мястото/})).toHaveAttribute("href",/\/bg\/places\//);
+ await page.screenshot({path:`screenshots/studio/${testInfo.project.name}-book-open.png`});
+ const shelf=page.locator(".ds-books");await shelf.scrollIntoViewIfNeeded();await page.mouse.move(0,0);
+ await expect.poll(()=>shelf.evaluate(el=>el.scrollLeft)).toBeGreaterThan(5);
+ await page.getByRole("button",{name:"Спри движението",exact:true}).click();
+ await expect(page.locator(".ds-library")).toHaveAttribute("data-paused","true");
+ await expect(shelf).toHaveAttribute("data-drifting","false");
+ await shelf.screenshot({path:`screenshots/studio/${testInfo.project.name}-shelf.png`});
 });
