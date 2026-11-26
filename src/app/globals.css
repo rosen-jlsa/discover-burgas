@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
+/* Historical themes are contained in a lower-priority cascade layer. */
+@layer legacy {
 :root { --sea:#123b52; --turquoise:#176775; --sand:#e9dfc9; --ivory:#faf9f6; --slate:#202c34; --gold:#c19a5b; --gold-text:#76521f; --mist:#eaf1f0; --line:rgba(32,44,52,.14); --radius:22px; }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
@@ -1790,3 +1792,5 @@ body { background:var(--esc-paper);color:var(--esc-ink); }
 }
 @media(max-width:760px) and (max-height:730px) { .scroll-journey .phone-shell { scale:.83;transform-origin:center; }.scroll-journey .phone-stage { margin-block:-35px; } }
 @media(prefers-reduced-motion:reduce) { .scroll-journey .phone-guide-steps li { transition:none; } }
+
+}
