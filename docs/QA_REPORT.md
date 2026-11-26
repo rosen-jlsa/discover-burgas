@@ -1,5 +1,17 @@
 # QA report
 
+## Unified demo and real 3D library — 26 November 2026
+
+- Production build: passed, including TypeScript and 88 generated static pages. Explicit `npm run typecheck`: passed.
+- `npm run lint`: passed. `npm test`: **21 passed in 10 files**.
+- Full regression after shared-theme, mobile-map and gesture fixes: **186 passed, 29 skipped, 0 failed** (2.0 minutes). Log: `artifacts/unified-regression-final.log` (local, ignored by Git).
+- Final targeted regression after font/attribution and navigation-color polish: **26 passed, 4 skipped, 0 failed** (48.3 seconds). Covers Three.js opening, context loss, reduced motion, dragging, landscape and automated accessibility across the configured widths. Log: `artifacts/unified-polish-check.log`.
+- The skipped cases remain explicitly skipped in the test definitions; they are not passes. Browser tests use the manifest backend and do not certify the production database.
+- Checked widths: 375, 390, 768, 1024, 1440 px, plus 844×390 landscape. Screenshots: `screenshots/unified/`; actual rendered video: `screenshots/unified/walkthrough.webm`.
+- Actual capture ran without desktop page errors. Chromium 156.0.8078.4, 390×844 emulation, 4× CPU slowdown: median animation-frame interval **16.7 ms**, p95 **33.4 ms** during one shelf transition. Instrumented WebGL draw calls during settled pause and offscreen: **0 per second** in both one-second samples. Raw data and methodology: `screenshots/unified/performance.json`. These are host measurements, not physical-device FPS, GPU timings, memory benchmarks or Lighthouse scores.
+- Visual checks caught and corrected inherited pale desktop navigation, old demo-pill color, overflowing detail columns and a mobile filter panel that concealed the map. The failed drag check also needed the stage brought back into view after clicking the pause control; the gesture itself now passes all five profiles.
+- Remaining release gates: venue photo permissions/exact identity, physical Android/iPhone/Safari checks, production backend write configuration, HTTPS deployment and production QR smartphone scan. See [UNIFIED_EXPERIENCE.md](UNIFIED_EXPERIENCE.md). No public deployment or paid API operation was executed.
+
 ## Scroll storytelling — 24 November 2026
 
 - `npm run lint`: passed after implementation. Production build passed with TypeScript checking and 62 generated pages.

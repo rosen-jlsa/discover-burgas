@@ -22,7 +22,7 @@ test("stable QR route redirects and English switch works", async ({ page }) => {
   await page.goto("/places/aquae-calidae");
   await expect(page).toHaveURL(/\/(bg|en)\/places\/aquae-calidae/);
   const currentEnglish = page.url().includes("/en/");
-  await page.getByRole("link", { name: currentEnglish ? /BG/ : /EN/ }).click();
+  await page.getByRole("link", { name: currentEnglish ? "Превключи на български" : "Switch to English" }).click();
   await expect(page).toHaveURL(new RegExp(`/${currentEnglish ? "bg" : "en"}/places/aquae-calidae`));
 });
 
@@ -48,6 +48,8 @@ test("map keeps a useful fallback when geolocation is denied", async ({ page, co
 
 test("regional discovery separates Burgas from destinations around the city", async ({ page }) => {
   await page.goto("/bg/map");
+  await expect(page.getByRole("textbox", { name: "Търси", exact: true })).toBeVisible();
+  if (page.viewportSize()!.width <= 700) await page.getByRole("button", { name: "Филтри", exact: true }).click();
   await page.getByRole("button", { name: "Около Бургас", exact: true }).click();
   await page.getByRole("button", { name: "Списък" }).click();
   await expect(page.getByRole("heading", { name: "Старинен Несебър" })).toBeVisible();

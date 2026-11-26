@@ -1,3 +1,6 @@
+> **Ново локално демо — 26 ноември 2026:** [отвори `/bg/preview`](http://localhost:3001/bg/preview). Реална 3D библиотека, обща coral/ink тема, BG/EN със запазен контекст и фотографски маршрути. [Пълен отчет, ограничения и сценарий](docs/UNIFIED_EXPERIENCE.md) · [QA](docs/QA_REPORT.md) · [Фотографски опис](docs/PHOTOGRAPHY_REGISTER.md).
+>
+> Тази версия не е качена публично. Външните production адреси по-долу сочат предишно качване, а не доказателство за новия дизайн. Заведенията все още използват ясно обозначени илюстративни корици до осигуряване на права за фотографии.
 ![Discover Burgas — cultural discovery guide](screenshots/aevo-inspired/home-1440.png)
 
 # Открий Бургас / Discover Burgas

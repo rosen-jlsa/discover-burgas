@@ -27,7 +27,7 @@ await page.screenshot({path:`${directory}/motion-chapter.png`});
 await scrollThrough(".ds-chapters",.92);
 await scrollThrough(".ds-panorama",.7);
 await page.screenshot({path:`${directory}/motion-panorama.png`});
-await page.locator(".ds-books").scrollIntoViewIfNeeded();
+await page.locator(".spatial-stage").scrollIntoViewIfNeeded();
 await page.mouse.move(5,5);await page.waitForTimeout(2500);
 const video=page.video();await context.close();
 await video.saveAs(`${directory}/motion-preview.webm`);
