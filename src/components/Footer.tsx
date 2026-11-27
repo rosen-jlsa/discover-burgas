@@ -1,10 +1,81 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import type { Locale } from "@/types/content";
-
-export function Footer({ locale }: { locale: Locale }) {
-  return <footer className="footer"><div className="shell footer-grid">
-    <div><div className="footer-brand">{locale === "bg" ? "ОТКРИЙ БУРГАС" : "DISCOVER BURGAS"}</div><p>{locale === "bg" ? "Всяко място разказва история." : "Every place has a story."}</p><Link href={`/${locale}/sources`}>{locale==="bg"?"Източници и права за изображенията":"Sources and image credits"}</Link><Link href={`/${locale}/eat`}>{locale==="bg"?"Кафе и вечеря":"Coffee and dining"}</Link><Link href={`/${locale}/stay`}>{locale==="bg"?"Нощувки":"Stays"}</Link></div>
-    <div><p className="eyebrow">{locale === "bg" ? "Разгледай" : "Explore"}</p><Link href={`/${locale}/map`}>{locale === "bg" ? "Карта и места" : "Map and places"}</Link><Link href={`/${locale}/story`}>{locale === "bg" ? "Историята на Бургас" : "The story of Burgas"}</Link><Link href={`/${locale}/demo`}>{locale === "bg" ? "QR демонстрация" : "QR demonstration"}</Link><Link href={`/${locale}/report`}>{locale === "bg" ? "Докладвай проблем" : "Report an issue"}</Link></div>
-    <div><p className="eyebrow">{locale === "bg" ? "Важно" : "Important"}</p><p>{locale === "bg" ? "Независим конкурсен прототип. Не представлява Eurovision, EBU, БНТ или Община Бургас." : "Independent competition prototype. Not an official Eurovision, EBU, BNT or Burgas Municipality service."}</p><Link href={`/${locale}/privacy`}>{locale === "bg" ? "Поверителност" : "Privacy"}</Link><Link href={`/${locale}/install`}>{locale==="bg"?"Инсталиране и офлайн истории":"Install and offline stories"}</Link></div>
-  </div><div className="shell footer-bottom"><span>© 2026 Discover Burgas</span><span>{locale === "bg" ? "Датата на проверка е посочена за всяко място." : "Each place shows its own verification date."}</span></div></footer>;
+export function Footer({
+  locale,
+  studio = false,
+}: {
+  locale: Locale;
+  studio?: boolean;
+}) {
+  const bg = locale === "bg";
+  return (
+    <footer className={`${studio ? "" : "footer "}experience-footer`}>
+      <div className="experience-footer-invite">
+        <p>{bg ? "СЛЕДВАЩАТА ИСТОРИЯ" : "THE NEXT STORY"}</p>
+        <Link href={`/${locale}/map`}>
+          {bg ? "Започва с теб." : "Starts with you."}
+          <ArrowUpRight />
+        </Link>
+      </div>
+      <div className="experience-footer-grid">
+        <div>
+          <strong>Discover Burgas.</strong>
+          <p>
+            {bg ? "Всяко място разказва история." : "Every place has a story."}
+          </p>
+          <small>
+            {bg
+              ? "Независим конкурсен прототип. Не представлява Eurovision, EBU, БНТ или Община Бургас."
+              : "Independent competition prototype. Not an official Eurovision, EBU, BNT or Burgas Municipality service."}
+          </small>
+        </div>
+        <nav aria-label={bg ? "Разгледай" : "Explore"}>
+          {[
+            ["map", bg ? "Карта и места" : "Map and places"],
+            ["eat", bg ? "Кафе и вечеря" : "Coffee and dining"],
+            ["stay", bg ? "Нощувки" : "Stays"],
+            ["story", bg ? "Историята на Бургас" : "The story of Burgas"],
+            ["demo", bg ? "QR демонстрация" : "QR demo"],
+          ].map(([slug, label]) => (
+            <Link href={`/${locale}/${slug}`} key={slug}>
+              {label}
+              <ArrowUpRight size={14} />
+            </Link>
+          ))}
+        </nav>
+        <nav aria-label={bg ? "За платформата" : "About the platform"}>
+          {[
+            [
+              "sources",
+              bg
+                ? "Източници и права за изображенията"
+                : "Sources and image credits",
+            ],
+            ["report", bg ? "Докладвай проблем" : "Report an issue"],
+            ["privacy", bg ? "Поверителност" : "Privacy"],
+            [
+              "install",
+              bg
+                ? "Инсталиране и офлайн истории"
+                : "Install and offline stories",
+            ],
+          ].map(([slug, label]) => (
+            <Link href={`/${locale}/${slug}`} key={slug}>
+              {label}
+              <ArrowUpRight size={14} />
+            </Link>
+          ))}
+        </nav>
+      </div>
+      <div className="experience-footer-bottom">
+        <span>© 2026 Discover Burgas</span>
+        <span>
+          {bg
+            ? "Датата на проверка е посочена за всяко място."
+            : "Each place shows its verification date."}
+        </span>
+      </div>
+    </footer>
+  );
 }

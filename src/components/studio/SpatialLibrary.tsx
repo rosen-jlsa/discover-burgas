@@ -131,11 +131,7 @@ export function SpatialLibrary({
     <ul className="spatial-list">
       {items.map((v) => (
         <li key={v.id}>
-          <button
-            type="button"
-            onClick={() => onOpen(v)}
-            aria-label={`${bg ? "Отвори" : "Open"} ${v.name}`}
-          >
+          <button type="button" onClick={() => onOpen(v)}>
             {v.image ? (
               <div>
                 <Image

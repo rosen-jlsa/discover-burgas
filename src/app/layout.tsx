@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./experience.css";
+import "./identity.css";
 import {Manrope,Literata} from "next/font/google";
 const manrope=Manrope({subsets:["latin","cyrillic"],variable:"--font-ui",display:"swap"});
 const literata=Literata({subsets:["latin","cyrillic"],variable:"--font-editorial",display:"swap"});

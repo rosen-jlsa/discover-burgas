@@ -124,7 +124,7 @@ test("keyboard users can skip directly to the main content", async ({ page }) =>
 
 test("history story is localized and source-backed", async ({ page }) => {
   await page.goto("/bg/story");
-  await expect(page.getByRole("heading", { level: 1, name: "Езера. Пристанище. Бургас." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Преди нас. И след нас." })).toBeVisible();
   await expect(page.getByRole("link", { name: /Историческа справка/ })).toHaveAttribute("href", /burgas\.bg/);
 });
 

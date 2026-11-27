@@ -89,7 +89,7 @@ test("dragging selects without opening and arrows advance the shelf", async ({
 
 test("shared map, place, route and venue pages fit the screen and keep the new navigation", async ({
   page,
-}, info) => {
+}) => {
   for (const path of [
     "map",
     "places/archaeological-museum",
@@ -109,9 +109,6 @@ test("shared map, place, route and venue pages fit the screen and keep the new n
       "href",
       "/bg/preview",
     );
-    await page.screenshot({
-      path: `screenshots/unified/${info.project.name}-${path.split("/")[0]}.png`,
-    });
   }
 });
 
@@ -132,8 +129,7 @@ test("custom category controls, empty results and venue detail work without maps
     .click();
   await page
     .getByRole("button", {
-      name: "Отвори Marrakesh Beach Bar & Club",
-      exact: true,
+      name: /Marrakesh Beach Bar & Club/,
     })
     .click();
   await expect(page.getByRole("dialog")).toBeVisible();

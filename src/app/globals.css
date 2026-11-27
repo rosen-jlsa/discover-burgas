@@ -324,7 +324,7 @@ body { color:var(--slate); background:#020405; font-family:Inter,Manrope,"Segoe 
 .facts-box li { border-color:var(--line); }
 .facts-box li::before { color:var(--turquoise); font-family:Inter,sans-serif; font-weight:800; }
 .location-grid { color:#fff; background:#071014; border-block:1px solid var(--line); }
-.location-copy .eyebrow { color:var(--turquoise)!important; }
+.location-copy .eyebrow { color:var(--turquoise); }
 .nearby-card { border-color:var(--line); background:var(--panel); transition:.25s ease; }
 .nearby-card:hover { transform:translateY(-5px); border-color:rgba(77,232,194,.5); }
 .nearby-card span,.source-list a { color:var(--turquoise); }
@@ -1474,7 +1474,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 .place-area { color:#086b37; }
 .stay-banner .eyebrow { color:#163d2d; }
 .stay-banner .button { color:#fff;background:#164f45; }
-.location-copy .eyebrow[style] { color:#086b3a!important; }
+.location-copy .eyebrow[style] { color:inherit; }
 .source-list a,.source-list a strong,.source-list a small { color:#086b3a; }
 .navigation-providers a:first-child { color:#10251b;background:#74eda8;border-color:#087642; }
 .route-content-head .cultural-route-eyebrow,
@@ -1646,7 +1646,7 @@ body { background:var(--esc-paper);color:var(--esc-ink); }
 .history-chapter:nth-child(even) { background:#f7f2ff; }
 
 .place-page .button,.place-content .button,.navigation-providers a:first-child { color:#fff;border-color:var(--esc-violet);background:linear-gradient(110deg,var(--esc-violet),var(--esc-magenta)); }
-.location-copy .eyebrow,.location-copy .eyebrow[style],.source-list a,.source-list a strong,.source-list a small,.nearby-card span strong,.nearby-card span small { color:#6626bd!important; }
+.location-copy .eyebrow,.location-copy .eyebrow[style],.source-list a,.source-list a strong,.source-list a small,.nearby-card span strong,.nearby-card span small { color:inherit; }
 .visitor-info-section { background:#f3efff; }
 .visitor-info-grid span { color:#6829d0; }
 .route-state { color:var(--esc-ink); }

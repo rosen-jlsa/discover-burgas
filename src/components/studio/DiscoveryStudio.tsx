@@ -1,9 +1,10 @@
 "use client";
-import { useEffect, useMemo, useRef, useState, Suspense } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { discoveryPlaces, type DiscoverablePlace } from "@/lib/discovery";
-import { LanguageLink } from "@/components/LanguageLink";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 import { SpatialLibrary } from "./SpatialLibrary";
 import type { Landmark, Locale } from "@/types/content";
 import "./studio.css";
@@ -72,25 +73,7 @@ export function DiscoveryStudio({
       <a className="ds-skip" href="#ds-library">
         {bg ? "Към местата" : "Skip to places"}
       </a>
-      <header className="ds-header">
-        <Link href={`/${locale}/preview`} className="ds-brand">
-          Discover Burgas
-          <br />
-          <span>
-            {bg ? "Всяко място има история." : "Every place has a story."}
-          </span>
-        </Link>
-        <span className="ds-header-note">Culture_discovery</span>
-        <nav aria-label={bg ? "Основна навигация" : "Main navigation"}>
-          <a href="#ds-start">{bg ? "Начало" : "Home"}</a>
-          <a href="#ds-library">{bg ? "Места" : "Places"}</a>
-          <Link href={`/${locale}/map`}>{bg ? "Карта" : "Map"}</Link>
-        </nav>
-        <span className="ds-header-note">Black_sea_explorer</span>
-        <Suspense>
-          <LanguageLink locale={locale} className="ds-language" />
-        </Suspense>
-      </header>
+      <Header locale={locale} studio />
       <button
         className="ds-motion-toggle"
         type="button"
@@ -442,25 +425,7 @@ export function DiscoveryStudio({
             />
           </div>
         </section>
-        <footer className="ds-footer" data-motion-track>
-          <p>
-            {bg ? "СЛЕДВАЩАТА\nИСТОРИЯ Е ТВОЯ." : "THE NEXT\nSTORY IS YOURS."}
-          </p>
-          <div>
-            <Link href={`/${locale}/map`}>{bg ? "Карта" : "Map"} ↗</Link>
-            <Link href={`/${locale}/routes/burgas-centre-stories`}>
-              {bg ? "Културен маршрут" : "Cultural route"} ↗
-            </Link>
-            <Link href={`/${locale}/beta`}>Aevo beta ↗</Link>
-            <Link href={`/${locale}/sources`}>
-              {bg ? "Източници и снимки" : "Sources and photos"} ↗
-            </Link>
-            <span>
-              © Discover Burgas /{" "}
-              {bg ? "Експериментален дизайн" : "Experimental design"}
-            </span>
-          </div>
-        </footer>
+        <Footer locale={locale} studio />
       </main>
       <dialog
         ref={dialog}
@@ -512,7 +477,7 @@ export function DiscoveryStudio({
               <h2 id="ds-dialog-title">{selected.name}</h2>
               <p>{selected.summary}</p>
               <div className="ds-dialog-actions">
-                <Link href={selected.href}>
+                <Link className="experience-action" href={selected.href}>
                   {selected.kind === "place"
                     ? bg
                       ? "Прочети историята"
@@ -522,10 +487,20 @@ export function DiscoveryStudio({
                       : "Explore this venue"}{" "}
                   ↗
                 </Link>
-                <a href={selected.navigation} target="_blank" rel="noreferrer">
+                <a
+                  className="experience-action secondary"
+                  href={selected.navigation}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   {bg ? "Навигация" : "Directions"} ↗
                 </a>
-                <a href={selected.source} target="_blank" rel="noreferrer">
+                <a
+                  className="experience-action secondary"
+                  href={selected.source}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   {bg ? "Източник" : "Source"} ↗
                 </a>
               </div>

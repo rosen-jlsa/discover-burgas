@@ -1,3 +1,4 @@
+import { EditorialHero } from "@/components/EditorialHero";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { venues, mapsSearch } from "@/data/hospitality";
@@ -55,13 +56,14 @@ export default async function VenuePage({
           __html: JSON.stringify(json).replace(/</g, "\\u003c"),
         }}
       />
-      <Link href={`/${locale}/eat`}>
-        ← {bg ? "Всички заведения" : "All venues"}
-      </Link>
-      <small>
-        {bg ? "Бургас · Подбрано място" : "Burgas · Selected place"}
-      </small>
-      <h1>{v.name}</h1>
+      <EditorialHero
+        locale={locale}
+        chapter={bg ? "04 / МЯСТО С ХАРАКТЕР" : "04 / A PLACE WITH CHARACTER"}
+        title={v.name}
+        description={v[locale]}
+        actionHref={`/${locale}/eat`}
+        actionLabel={bg ? "Всички заведения" : "All venues"}
+      />
       <div className="venue-detail-photo">
         <GoogleVenuePhoto
           venueId={v.id}
@@ -76,7 +78,7 @@ export default async function VenuePage({
           enabled={Boolean(process.env.GOOGLE_PLACES_API_KEY)}
         />
       </div>
-      <p className="venue-description">{v[locale]}</p>
+
       <div className="venue-detail-actions">
         <a
           className="button"
