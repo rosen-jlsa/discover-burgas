@@ -1,5 +1,15 @@
 # QA report
 
+## Shared component identity — 27 November 2026
+
+- Replaced independent homepage/internal navigation and footers with the same components. Added a shared editorial hero for seven page families, common action/field/panel contracts, photographic cards and utility-page treatment. Kept the opening book, real Three.js library and original functional contracts. Details: [IDENTITY_SYSTEM.md](IDENTITY_SYSTEM.md).
+- Production build passed with TypeScript checking and 88 static pages. Lint and explicit TypeScript checks passed. Unit suite: **21 passed in 10 files**.
+- Complete browser regression: **236 passed, 29 explicitly skipped, 0 failed** (2.6 minutes). Includes **45 identity checks** across nine pages and five widths, plus the existing QR, favorites, mapping, bilingual, PWA, scroll, reduced-motion and accessibility scenarios. Local log: `artifacts/identity-regression-final.log`.
+- After the final scoped utility-state styling: **2 additional utility checks passed** (7.7 seconds), covering report, privacy, sources, install and a genuine missing-landmark 404 at desktop/mobile widths. Log: `artifacts/identity-utilities.log`.
+- Confirmed in the user's browser that the shared homepage menu opens, navigates to Stays, closes on navigation and returns to the homepage. Added Escape/focus restoration in the same component. The tab was refreshed to the current local build.
+- Actual rendered screenshots: `screenshots/identity/`. Fixed legacy forced purple source links, inherited white panels, pale badges, photograph-credit contrast and archive-home sections. Corrected an obsolete exact accessible-label test after removing the conflicting label from photographic cards. Removed duplicate screenshot output from a functional test after Windows reported a file lock; identity screenshots remain independently captured.
+- Automated accessibility is not a complete manual WCAG certification. No physical-device validation, production backend certification or deployment is claimed. Existing venue-photo permissions remain unresolved.
+
 ## Map as a homepage chapter — 27 November 2026
 
 Replaced the remaining atlas-specific hero structure with the homepage's ink/paper/peach editorial treatment, floating capsule navigation, a shorter introduction and a library return link. The map itself retains normal OpenStreetMap tiles and attribution. Results now include licensed local thumbnails, correct two-digit numbering and source credit on selection. Kept search, geographic/category filters, map/list, marker selection, navigation and locale context.
