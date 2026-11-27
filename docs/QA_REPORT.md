@@ -1,5 +1,14 @@
 # QA report
 
+## Map as a homepage chapter — 27 November 2026
+
+Replaced the remaining atlas-specific hero structure with the homepage's ink/paper/peach editorial treatment, floating capsule navigation, a shorter introduction and a library return link. The map itself retains normal OpenStreetMap tiles and attribution. Results now include licensed local thumbnails, correct two-digit numbering and source credit on selection. Kept search, geographic/category filters, map/list, marker selection, navigation and locale context.
+
+- Production build (including TypeScript): passed. Lint: passed.
+- Focused existing regression: 21 passed, 4 skipped (22.7 s), covering map geolocation denial, regional filtering, five responsive layouts, language context and desktop accessibility.
+- New map-design acceptance check: 5 passed at 375/390/768/1024/1440 px. Includes axe with the mobile filter panel open, no horizontal overflow, exact theme, result selection and real detail URL. Found and fixed a legacy tablet rule hiding the results list.
+- Actual screenshots: `screenshots/map-studio/`. Local production server restarted and the user's `/bg/map` tab refreshed; the initially open tab showed the earlier theme before refresh. No public deployment.
+
 ## Unified demo and real 3D library — 26 November 2026
 
 - Production build: passed, including TypeScript and 88 generated static pages. Explicit `npm run typecheck`: passed.

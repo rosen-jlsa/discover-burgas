@@ -1,6 +1,7 @@
 "use client";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { directionsUrl } from "@/lib/geo";
 import { useEffect, useMemo, useState, Suspense } from "react";
@@ -358,7 +359,19 @@ function MapExplorerContent({
                       setUser(undefined);
                     }}
                   >
-                    <span>0{i + 1}</span>
+                    <span className="map-result-number">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    {item.images[0] && (
+                      <span className="map-result-photo">
+                        <Image
+                          src={item.images[0].path}
+                          alt=""
+                          fill
+                          sizes="72px"
+                        />
+                      </span>
+                    )}
                     <div>
                       <strong>{item.translations[locale].name}</strong>
                       <small>{item.area}</small>
@@ -366,6 +379,11 @@ function MapExplorerContent({
                   </button>
                   {selected === item.slug && (
                     <div className="map-selected-card">
+                      {item.images[0] && (
+                        <small className="map-photo-credit">
+                          {item.images[0].creator} · {item.images[0].license}
+                        </small>
+                      )}
                       <Link
                         className="button"
                         href={`/${locale}/places/${item.slug}`}
