@@ -8,7 +8,8 @@ try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } }); page.setDefaultTimeout(30000);
   await page.goto(`${base}/bg`);
   await page.locator('#ds-library').scrollIntoViewIfNeeded();
-  await page.getByRole('button', { name: 'Отвори книгата', exact: false }).click();
+  await page.locator('.card-reveal').first().click();
+  await page.getByRole('button', { name: 'Виж мястото', exact: true }).first().click();
   await page.getByRole('dialog').waitFor(); console.log('Dialog opened');
   const photo = page.getByRole('dialog').locator('img').first();
   await photo.waitFor(); console.log('Dialog photo visible');

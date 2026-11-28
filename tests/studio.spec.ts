@@ -18,7 +18,7 @@ test("visible motion runs on arrival and scroll advances the pinned scenes",asyn
  await page.getByRole("button",{name:"Спри анимациите",exact:false}).click();
  await expect(root).toHaveAttribute("data-motion","off");
  await expect(page.getByRole("button",{name:"Пусни анимациите",exact:false})).toHaveAttribute("aria-pressed","false");
- const list=page.getByRole("button",{name:"Фотографски списък",exact:true});await list.scrollIntoViewIfNeeded();await list.click();await page.locator(".spatial-list button").first().click();
+ const list=page.getByRole("button",{name:"Фотографски списък",exact:true});await list.scrollIntoViewIfNeeded();await list.click();await page.locator(".deck-grid .card-reveal").first().click();
  await expect(page.getByRole("dialog")).toBeVisible();
  expect(await page.getByRole("dialog").evaluate(el=>getComputedStyle(el).opacity)).toBe("1");
 });

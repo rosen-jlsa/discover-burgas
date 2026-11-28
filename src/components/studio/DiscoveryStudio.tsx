@@ -147,8 +147,8 @@ export function DiscoveryStudio({
                   <h2>{bg ? "Отвори града." : "Open the city."}</h2>
                   <p>
                     {bg
-                      ? "Всяка забележителност е отделен том. Избери корица, отвори историята и виж къде се намира следващото ти откритие."
-                      : "Every landmark is a volume of its own. Choose a cover, open its story and find your next discovery."}
+                      ? "Избери карта, обърни я и открий историята. Истински места, които си заслужава да видиш отблизо."
+                      : "Choose a card, turn it over and discover its story. Real places worth a closer look."}
                   </p>
                   <Link href={`/${locale}/map`}>
                     {bg
@@ -359,25 +359,25 @@ export function DiscoveryStudio({
             >
               {paused
                 ? bg
-                  ? "Пусни движението"
-                  : "Resume motion"
+                  ? "Включи обръщането"
+                  : "Enable flip animation"
                 : bg
-                  ? "Спри движението"
-                  : "Pause motion"}
+                  ? "Без анимация"
+                  : "Disable flip animation"}
             </button>
             <span>
               {bg
-                ? "Спира при взаимодействие. Избери книга, за да я отвориш."
-                : "Pauses when you interact. Choose a book to open it."}
+                ? "Картите се движат само когато ти избираш."
+                : "The cards move only when you choose."}
             </span>
           </div>
           <p className="ds-count" role="status">
             {filtered.length}{" "}
             {bg
               ? filtered.length === 1
-                ? "книга • Избери корица, за да отвориш информацията"
-                : "книги • Избери корица, за да отвориш информацията"
-              : "books • Choose a cover to open its information"}
+                ? "място • Докосни картата и открий историята"
+                : "места • Докосни карта и открий историята"
+              : "places • Tap a card to discover its story"}
           </p>
           <SpatialLibrary
             items={filtered}

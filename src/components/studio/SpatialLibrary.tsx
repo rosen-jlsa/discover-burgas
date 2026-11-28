@@ -1,295 +1,62 @@
 "use client";
-import dynamic from "next/dynamic";
+import { useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Compass, RotateCcw, Sparkles } from "lucide-react";
 import Image from "@/components/SafeImage";
-import {
-  Component,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type ReactNode,
-} from "react";
 import type { DiscoverablePlace } from "@/lib/discovery";
 import type { Locale } from "@/types/content";
-const Scene = dynamic(() => import("./BookScene"), {
-  ssr: false,
-  loading: () => (
-    <div className="spatial-loading" role="status">
-      Discover Burgas · 3D…
-    </div>
-  ),
-});
-const subscribe = (cb: () => void) => {
-  const m = matchMedia("(prefers-reduced-motion: reduce)");
-  m.addEventListener("change", cb);
-  return () => m.removeEventListener("change", cb);
-};
-const snapshot = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-class SceneBoundary extends Component<
-  { children: ReactNode; fallback: ReactNode },
-  { failed: boolean }
-> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  render() {
-    return this.state.failed ? this.props.fallback : this.props.children;
-  }
-}
+import "./discovery-cards.css";
 
-export function SpatialLibrary({
-  items,
-  locale,
-  paused,
-  onOpen,
-  selectedId,
-}: {
-  items: DiscoverablePlace[];
-  locale: Locale;
-  paused: boolean;
-  onOpen: (item: DiscoverablePlace) => void;
-  selectedId?: string;
+export function SpatialLibrary({ items, locale, paused, onOpen }: {
+  items: DiscoverablePlace[]; locale: Locale; paused: boolean;
+  onOpen: (item: DiscoverablePlace) => void; selectedId?: string;
 }) {
-  const bg = locale === "bg",
-    reduced = useSyncExternalStore(subscribe, snapshot, () => true);
-  const root = useRef<HTMLDivElement>(null),
-    gesture = useRef({ x: 0, moved: false }),
-    timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [index, setIndex] = useState(
-      Math.max(0, Math.min(2, items.length - 1)),
-    ),
-    [list, setList] = useState(false),
-    [lost, setLost] = useState(false),
-    [visible, setVisible] = useState(false),
-    [hover, setHover] = useState(false),
-    [focused, setFocused] = useState(false),
-    [hidden, setHidden] = useState(false),
-    [opening, setOpening] = useState<string>();
-  const autoDirection = useRef(1);
-  const current = Math.max(0, Math.min(index, Math.max(0, items.length - 1))),
-    item = items[current];
-  const active =
-    visible &&
-    !paused &&
-    !reduced &&
-    !hover &&
-    !focused &&
-    !hidden &&
-    !selectedId &&
-    !opening &&
-    !list &&
-    !lost;
-  useEffect(() => {
-    const node = root.current;
+  const bg = locale === "bg";
+  const track = useRef<HTMLUListElement>(null);
+  const [flipped, setFlipped] = useState<string>();
+  const [grid, setGrid] = useState(false);
+  const move = (direction: number) => {
+    const node = track.current;
     if (!node) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting),
-      { threshold: 0.15 },
-    );
-    observer.observe(node);
-    const change = () => setHidden(document.hidden);
-    document.addEventListener("visibilitychange", change);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", change);
-      if (timer.current) clearTimeout(timer.current);
-    };
-  }, []);
-  useEffect(() => {
-    if (!active || items.length < 2) return;
-    const id = setInterval(
-      () =>
-        setIndex((i) => {
-          if (i >= items.length - 1) autoDirection.current = -1;
-          if (i <= 0) autoDirection.current = 1;
-          return i + autoDirection.current;
-        }),
-      7000,
-    );
-    return () => clearInterval(id);
-  }, [active, items.length]);
-  const step = (delta: number) =>
-    setIndex(
-      (i) =>
-        (Math.min(i, items.length - 1) + delta + items.length) %
-        Math.max(1, items.length),
-    );
-  const pick = (chosen: DiscoverablePlace) => {
-    if (gesture.current.moved) return;
-    if (timer.current) clearTimeout(timer.current);
-    setOpening(chosen.id);
-    timer.current = setTimeout(
-      () => {
-        setOpening(undefined);
-        onOpen(chosen);
-      },
-      reduced || paused ? 0 : 650,
-    );
+    const reduce = paused || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    node.scrollBy({ left: direction * ((node.firstElementChild?.getBoundingClientRect().width || 320) + 24), behavior: reduce ? "instant" : "smooth" });
   };
-  const fallback = (
-    <ul className="spatial-list">
-      {items.map((v) => (
-        <li key={v.id}>
-          <button type="button" onClick={() => onOpen(v)}>
-            {v.image ? (
-              <div>
-                <Image
-                  src={v.image}
-                  fill
-                  sizes="(max-width:700px) 90vw, 400px"
-                  alt=""
-                />
-              </div>
-            ) : (
-              <div className="spatial-art" aria-hidden="true">
-                ◎
-              </div>
-            )}
-            <small>{v.area}</small>
-            <strong>{v.name}</strong>
-            <span>{bg ? "Отвори историята" : "Open the story"} ↗</span>
-          </button>
-        </li>
-      ))}
-    </ul>
-  );
-  return (
-    <div
-      ref={root}
-      className="spatial-library"
-      data-index={current}
-      data-active={active}
-      data-opening={Boolean(opening)}
-      onFocusCapture={() => setFocused(true)}
-      onBlurCapture={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node))
-          setFocused(false);
-      }}
-    >
-      <div className="spatial-tools">
-        <span>
-          {bg ? "Книги за любопитни хора" : "Volumes for curious minds"}
-        </span>
-        {!lost && !reduced ? (
-          <button
-            type="button"
-            aria-pressed={list}
-            onClick={() => setList(!list)}
-          >
-            {list
-              ? bg
-                ? "3D лавица"
-                : "3D shelf"
-              : bg
-                ? "Фотографски списък"
-                : "Photo list"}
-          </button>
-        ) : (
-          <span role="status">
-            {bg
-              ? "Всички места са достъпни в списъка"
-              : "All places are available in the list"}
-          </span>
-        )}
+  return <div className="discovery-deck" data-still={paused}>
+    <div className="deck-toolbar">
+      <p><Sparkles size={18} aria-hidden="true" />{bg ? "Едно място. Нова история." : "One place. A new story."}</p>
+      <div>
+        <button type="button" aria-pressed={grid} onClick={() => setGrid(!grid)}>{grid ? (bg ? "Разгледай картите" : "Browse cards") : (bg ? "Фотографски списък" : "Photo list")}</button>
+        {!grid && <><button type="button" aria-label={bg ? "Предишни места" : "Previous places"} onClick={() => move(-1)}><ArrowLeft size={20} /></button><button type="button" aria-label={bg ? "Следващи места" : "Next places"} onClick={() => move(1)}><ArrowRight size={20} /></button></>}
       </div>
-      {!items.length ? (
-        <div className="ds-empty">
-          <h3>{bg ? "Няма намерени места" : "No places found"}</h3>
-          <p>
-            {bg
-              ? "Промени търсенето или изчисти филтрите."
-              : "Change your search or clear the filters."}
-          </p>
-        </div>
-      ) : list || lost || reduced ? (
-        fallback
-      ) : (
-        <SceneBoundary fallback={fallback}>
-          <div
-            className="spatial-stage"
-            tabIndex={0}
-            role="region"
-            aria-label={
-              bg
-                ? "3D библиотека. Използвай стрелките за избор."
-                : "3D library. Use arrow keys to choose a book."
-            }
-            onPointerEnter={(e) => {
-              if (e.pointerType === "mouse") setHover(true);
-            }}
-            onPointerLeave={() => setHover(false)}
-            onPointerDown={(e) => {
-              gesture.current = { x: e.clientX, moved: false };
-            }}
-            onPointerMove={(e) => {
-              if (e.buttons && Math.abs(e.clientX - gesture.current.x) > 8)
-                gesture.current.moved = true;
-            }}
-            onPointerUp={(e) => {
-              if (gesture.current.moved)
-                step(e.clientX < gesture.current.x ? 1 : -1);
-            }}
-            onKeyDown={(e) => {
-              if (e.key === "ArrowRight") {
-                e.preventDefault();
-                step(1);
-              }
-              if (e.key === "ArrowLeft") {
-                e.preventDefault();
-                step(-1);
-              }
-              if (e.key === "Enter" && item) pick(item);
-            }}
-          >
-            <Scene
-              items={items}
-              index={current}
-              active={active}
-              selectedId={opening || selectedId}
-              onPick={pick}
-              onUnavailable={() => setLost(true)}
-            />
-          </div>
-        </SceneBoundary>
-      )}
-      {item && !list && !lost && !reduced && (
-        <div className="spatial-caption">
-          <button
-            type="button"
-            aria-label={bg ? "Предишни книги" : "Previous books"}
-            onClick={() => step(-1)}
-          >
-            ←
-          </button>
-          <div aria-live="polite">
-            <small>
-              {current + 1} / {items.length} · {item.area}
-            </small>
-            <h3>{item.name}</h3>
-            {item.credit && (
-              <small className="spatial-credit">{item.credit}</small>
-            )}
-            <button
-              type="button"
-              className="spatial-open"
-              onClick={() => {
-                gesture.current.moved = false;
-                pick(item);
-              }}
-            >
-              {bg ? "Отвори книгата" : "Open this book"} ↗
-            </button>
-          </div>
-          <button
-            type="button"
-            aria-label={bg ? "Следващи книги" : "Next books"}
-            onClick={() => step(1)}
-          >
-            →
-          </button>
-        </div>
-      )}
     </div>
-  );
+    {!items.length ? <div className="ds-empty"><h3>{bg ? "Няма намерени места" : "No places found"}</h3><p>{bg ? "Промени търсенето или изчисти филтрите." : "Change your search or clear the filters."}</p></div> :
+      <ul ref={track} className={`deck-track${grid ? " deck-grid" : ""}`} aria-label={bg ? "Карти на местата" : "Place discovery cards"} tabIndex={0} onKeyDown={e => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); move(e.key === "ArrowRight" ? 1 : -1); }
+      }}>
+        {items.map(item => {
+          const open = flipped === item.id;
+          return <li className="discovery-card" key={item.id} data-flipped={open}>
+            <div className="discovery-card-inner">
+              <div className="discovery-card-front" inert={open} aria-hidden={open}>
+                <button className="card-reveal" type="button" aria-expanded={open} onClick={e => { if (grid) { onOpen(item); return; } const card = e.currentTarget.closest("li"); setFlipped(item.id); requestAnimationFrame(() => (card?.querySelector(".card-turn-back") as HTMLButtonElement | null)?.focus({ preventScroll: true })); }}>
+                  <div className={`discovery-card-photo${!item.image ? " discovery-card-illustration" : ""}`}>
+                    {item.image ? <Image src={item.image} fill sizes="(max-width: 600px) 86vw, (max-width: 1000px) 45vw, 400px" alt="" /> : <><Compass size={72} strokeWidth={1} aria-hidden="true" /><span>{bg ? "Илюстративна корица" : "Illustrative cover"}</span></>}
+                    <span className="discovery-card-location">{item.area}</span>
+                    <span className="discovery-card-corner" aria-hidden="true"><ArrowRight size={22} /></span>
+                  </div>
+                  <div className="discovery-card-title"><span>{item.kind === "place" ? (bg ? "Културно откритие" : "Cultural discovery") : (bg ? "Градски срещи" : "City encounters")}</span><h3>{item.name}</h3><span className="discovery-card-prompt">{bg ? "Какво се крие тук?" : "What will you discover?"}<RotateCcw size={16} aria-hidden="true" /></span></div>
+                </button>
+              </div>
+              <div className="discovery-card-back" inert={!open} aria-hidden={!open}>
+                <button className="card-turn-back" type="button" aria-label={bg ? "Обърни към снимката" : "Back to photo"} onClick={e => { const card = e.currentTarget.closest('li'); setFlipped(undefined); requestAnimationFrame(() => (card?.querySelector('.card-reveal') as HTMLButtonElement | null)?.focus()); }}><RotateCcw size={20} /></button>
+                <Compass className="card-back-compass" size={46} strokeWidth={1} aria-hidden="true" />
+                <span>{item.area}</span><h3>{item.name}</h3><p>{item.summary}</p>
+                <div className="card-back-actions"><button type="button" onClick={() => onOpen(item)}>{bg ? "Виж мястото" : "Explore this place"}<ArrowRight size={18} aria-hidden="true" /></button><a href={item.navigation} target="_blank" rel="noreferrer">{bg ? "Навигация" : "Directions"}<ArrowRight size={16} aria-hidden="true" /></a></div>
+                <small>{bg ? "Истинско място. Твоята следваща спирка." : "A real place. Your next stop."}</small>
+              </div>
+            </div>
+          </li>;
+        })}
+      </ul>}
+    {!grid && items.length > 1 && <p className="deck-hint">{bg ? "Плъзни за още места · Докосни карта, за да откриеш историята" : "Swipe to explore · Tap a card to reveal its story"}</p>}
+  </div>;
 }

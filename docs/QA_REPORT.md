@@ -1,5 +1,9 @@
 # QA report
 
+## Photographic flip cards — 28 November 2026
+
+Replaced the collection's small canvas books with an HTML photographic discovery deck, reversible story cards and an optional full photo grid. The opening hero book remains. Build, lint and TypeScript passed; **40 browser checks passed across all five configured widths**, including focused accessibility checks on the revealed cards. See [design and validation details](DISCOVERY_CARDS.md). Historical Three.js screenshots and reports below describe the superseded collection.
+
 ## Production release — 28 November 2026
 
 The current studio is live at https://discover-burgas.vercel.app/bg. Production health reports Supabase ready. Local build, lint, TypeScript and 21 unit tests passed. Full browser run: 235 passed, 29 skipped, 6 failed; the six were investigated and all six passed after the route-legend contrast fix and updating the relocated classic-guide test. The remaining skips are not passes. Additional browser checks covered print/download, actual modal imagery and forced optimizer failure. Both local and production crawls validated 94 addresses, 14 attributed images and 14 decoded QR destinations with zero failures. Real report persistence, replay/conflict and protected admin read passed locally and in production; only the verification rows were removed. See [release evidence, limits and jury flow](RELEASE_2026_11_28.md).
