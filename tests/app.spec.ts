@@ -3,8 +3,8 @@ import AxeBuilder from "@axe-core/playwright";
 
 test("Bulgarian discovery journey", async ({ page }) => {
   await page.goto("/bg");
-  await expect(page.getByRole("heading", { name: /Градът отблизо/ })).toBeVisible();
-  await page.getByRole("link", { name: "Разгледай картата" }).first().click();
+  await expect(page.getByRole("heading", { name: /ОТКРИЙ.*ИСТОРИЯТА.*НА БУРГАС/ })).toBeVisible();
+  await page.getByRole("link", { name: "Разгледай интерактивната карта" }).first().click();
   await expect(page).toHaveURL(/\/bg\/map/);
   await page.getByPlaceholder("Търси място или история…").fill("Акве");
   await expect(page.getByText("Туристически комплекс „Акве Калиде“").first()).toBeVisible();
@@ -142,7 +142,7 @@ test("admin health dashboard stays locked without its token", async ({ page }) =
 });
 
 test("interactive phone guide explains the four-step journey", async ({ page }) => {
-  await page.goto("/bg");
+  await page.goto("/bg/classic");
   await page.waitForLoadState("networkidle");
   const journey=page.locator(".scroll-journey");
   const scrollToStep=async (progress:number)=>{await journey.evaluate((element,progress)=>{const top=element.getBoundingClientRect().top+window.scrollY;window.scrollTo({top:top+(element.getBoundingClientRect().height-window.innerHeight)*progress,behavior:"instant"});},progress);};

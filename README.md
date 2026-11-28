@@ -1,7 +1,7 @@
-> **Ново локално демо — 27 ноември 2026:** [отвори `/bg/preview`](http://localhost:3001/bg/preview). Реална 3D библиотека, обща coral/ink тема, BG/EN със запазен контекст и фотографски маршрути. [Пълен отчет, ограничения и сценарий](docs/UNIFIED_EXPERIENCE.md) · [QA](docs/QA_REPORT.md) · [Фотографски опис](docs/PHOTOGRAPHY_REGISTER.md) · [Единна визуална система](docs/IDENTITY_SYSTEM.md).
+> **Публикувана версия — 28 ноември 2026:** [отвори приложението](https://discover-burgas.vercel.app/bg) · [локално: localhost:3001](http://localhost:3001/bg). Новият дизайн е основната начална страница. [Промени, проверки и демонстрационен сценарий](docs/RELEASE_2026_11_28.md) · [QA](docs/QA_REPORT.md) · [Фотографски опис](docs/PHOTOGRAPHY_REGISTER.md).
 >
-> Тази версия не е качена публично. Външните production адреси по-долу сочат предишно качване, а не доказателство за новия дизайн. Заведенията все още използват ясно обозначени илюстративни корици до осигуряване на права за фотографии.
-![Discover Burgas — cultural discovery guide](screenshots/aevo-inspired/home-1440.png)
+> Заведенията все още използват ясно обозначени илюстративни корици до осигуряване на права за фотографии. Не представяме автоматичните проверки като пълна сертификация или физическо сканиране от телефон.
+![Discover Burgas — current release](screenshots/release/desktop-home.png)
 
 # Открий Бургас / Discover Burgas
 

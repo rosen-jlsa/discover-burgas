@@ -117,7 +117,7 @@ export default async function VenuePage({
         </a>
       </section>
       <div className="venue-detail-actions">
-        <Link className="button" href={`/${locale}/preview#ds-library`}>
+        <Link className="button" href={`/${locale}#ds-library`}>
           {bg ? "Обратно към библиотеката" : "Back to the library"}
         </Link>
         <Link className="button secondary" href={`/${locale}/map`}>

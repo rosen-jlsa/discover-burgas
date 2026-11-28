@@ -7,7 +7,7 @@ async function progress(journey:Locator,value:number){
  },value);
 }
 test("walkthrough scrubs forward and backward, keeps screens mounted and releases",async({page},info)=>{
- await page.goto("/bg");await page.waitForLoadState("networkidle");const journey=page.locator(".journey-v2");
+ await page.goto("/bg/classic");await page.waitForLoadState("networkidle");const journey=page.locator(".journey-v2");
  await expect(journey).toHaveAttribute("data-enhanced","true");
  await expect(journey.locator(".journey-screen-layer")).toHaveCount(4);
  const initialHeight=await journey.evaluate(node=>node.getBoundingClientRect().height);
@@ -31,7 +31,7 @@ test("walkthrough scrubs forward and backward, keeps screens mounted and release
  await progress(journey,1.2);expect((await journey.locator(".phone-guide-grid").boundingBox())!.y).toBeLessThan(0);
 });
 test("the isolated server-rendered guide works without JavaScript",async({browser,request})=>{
- const html=await (await request.get("/en")).text();
+ const html=await (await request.get("/en/classic")).text();
  const guide=html.match(/<section[^>]*class="[^"]*journey-v2[\s\S]*?<\/section>/)?.[0];expect(guide).toBeTruthy();
  const styles=html.match(/<link[^>]+rel="stylesheet"[^>]*>/g)?.join("")||"";
  const context=await browser.newContext({javaScriptEnabled:false});const page=await context.newPage();
@@ -39,7 +39,7 @@ test("the isolated server-rendered guide works without JavaScript",async({browse
  try{await page.goto("http://localhost:3000/journey-static-fixture");const journey=page.locator(".journey-v2");await expect(journey).toHaveAttribute("data-enhanced","false");await expect(journey.getByRole("link",{name:"Google Maps"})).toBeAttached();expect(await journey.locator(".phone-guide-grid").evaluate(node=>getComputedStyle(node).position)).toBe("relative");}finally{await context.close();}
 });
 test("native wheel or touch scrolling advances without trapping the page",async({page,context},info)=>{
- await page.goto("/bg");await page.waitForLoadState("networkidle");const journey=page.locator(".journey-v2");await progress(journey,.05);
+ await page.goto("/bg/classic");await page.waitForLoadState("networkidle");const journey=page.locator(".journey-v2");await progress(journey,.05);
  const before=await page.evaluate(()=>scrollY);
  if(info.project.use.isMobile){
   const session=await context.newCDPSession(page);const x=page.viewportSize()!.width/2;
@@ -51,7 +51,7 @@ test("native wheel or touch scrolling advances without trapping the page",async(
  await page.locator("#phone-guide-title").focus();await page.keyboard.press("Tab");await expect(journey.getByRole("link",{name:"Пропусни представянето"})).toBeFocused();await page.keyboard.press("Enter");await expect(page).toHaveURL(/#phone-guide-end$/);
 });
 test("reduced motion and short landscape expose every screen without pinning",async({page})=>{
- await page.emulateMedia({reducedMotion:"reduce"});await page.goto("/en");const journey=page.locator(".journey-v2");
+ await page.emulateMedia({reducedMotion:"reduce"});await page.goto("/en/classic");const journey=page.locator(".journey-v2");
  await expect(journey).toHaveAttribute("data-enhanced","false");
  await expect(journey.getByRole("heading",{name:"Near you",exact:true})).toBeAttached();
  await expect(journey.getByRole("link",{name:"Google Maps"})).toBeAttached();
@@ -60,3 +60,4 @@ test("reduced motion and short landscape expose every screen without pinning",as
  await page.setViewportSize({width:844,height:390});await expect(journey).toHaveAttribute("data-enhanced","false");
  await expect(journey.locator('[inert]')).toHaveCount(0);
 });
+

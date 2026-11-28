@@ -30,7 +30,7 @@ export function Header({
     >
       <Link
         className="experience-brand brand"
-        href={`/${locale}/preview`}
+        href={`/${locale}`}
         title={bg ? "Към началото" : "Go to home"}
       >
         <strong>
@@ -48,12 +48,12 @@ export function Header({
         aria-label={bg ? "Основна навигация" : "Primary navigation"}
       >
         <Link
-          href={`/${locale}/preview`}
+          href={`/${locale}`}
           aria-current={path.endsWith("/preview") ? "page" : undefined}
         >
           {bg ? "Начало" : "Home"}
         </Link>
-        <Link href={`/${locale}/preview#ds-library`}>
+        <Link href={`/${locale}#ds-library`}>
           {bg ? "Места" : "Places"}
         </Link>
         <Link

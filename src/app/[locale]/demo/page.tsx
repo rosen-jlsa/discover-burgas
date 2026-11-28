@@ -1,6 +1,6 @@
 import { EditorialHero } from "@/components/EditorialHero";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/SafeImage";
 import {
   ArrowRight,
   Compass,

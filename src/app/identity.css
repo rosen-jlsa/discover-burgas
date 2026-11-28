@@ -1237,3 +1237,9 @@ html {
 .db-experience .offline-story a {
   color: #ff8a75;
 }
+.image-unavailable { display:grid; align-content:center; justify-items:center; gap:16px; padding:24px; background:#101322; color:#ececec; text-align:center; font-size:14px; }
+.image-unavailable button { border:1px solid #ff8a75; border-radius:30px; color:#030616; background:#ff8a75; padding:10px 16px; min-height:44px; }
+.sign-actions { display:flex; flex-wrap:wrap; gap:12px; margin:0 auto 25px; max-width:1100px; }
+@media print { .sign-actions { display:none!important; } .sign-page { padding:0!important; } }
+.cultural-route-page .route-map-legend, .cultural-route-page .route-map-legend span { color: #ECECEC; }
+

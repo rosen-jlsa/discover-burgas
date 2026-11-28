@@ -3,7 +3,7 @@ export function GET(){
  const cache=JSON.stringify(`discover-burgas-${appVersion.version}-${appVersion.buildId}`);
  return new Response(`
 const CACHE=${cache};
-const SHELL=["/bg","/en","/offline","/icon.svg","/icon-192.png","/icon-512.png","/manifest.webmanifest"];
+const SHELL=["/bg","/en","/bg/preview","/en/preview","/offline","/icon.svg","/icon-192.png","/icon-512.png","/manifest.webmanifest"];
 const PUBLIC_NAVIGATION=/^\\/(bg|en)(\\/|$)/;
 const PUBLIC_ASSET=/^(\\/_next\\/static\\/|\\/images\\/|\\/icon(?:-\\d+)?\\.(?:svg|png)$|\\/manifest\\.webmanifest$)/;
 self.addEventListener("install",event=>{

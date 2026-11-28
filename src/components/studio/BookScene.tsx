@@ -99,6 +99,7 @@ function Book({
       // Three.js textures are mutable GPU resources, not React state.
       // eslint-disable-next-line react-hooks/immutability
       asset.texture.needsUpdate = true;
+      invalidate();
     };
     draw();
     document.fonts.ready.then(draw);
@@ -114,7 +115,7 @@ function Book({
       disposed = true;
       asset.texture.dispose();
     };
-  }, [asset, item]);
+  }, [asset, item, invalidate]);
   useFrame((state, delta) => {
     const g = group.current;
     if (!g || !hinge.current) return;

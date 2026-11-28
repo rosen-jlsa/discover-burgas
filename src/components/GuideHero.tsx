@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/SafeImage";
 import Link from "next/link";
 import { ArrowUpRight, BookOpenText, Compass, Map, ScanLine } from "lucide-react";
 import type { Locale } from "@/types/content";

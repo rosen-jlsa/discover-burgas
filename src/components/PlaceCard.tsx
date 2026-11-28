@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/SafeImage";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import type { Landmark, Locale } from "@/types/content";

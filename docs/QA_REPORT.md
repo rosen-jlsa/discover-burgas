@@ -1,5 +1,9 @@
 # QA report
 
+## Production release — 28 November 2026
+
+The current studio is live at https://discover-burgas.vercel.app/bg. Production health reports Supabase ready. Local build, lint, TypeScript and 21 unit tests passed. Full browser run: 235 passed, 29 skipped, 6 failed; the six were investigated and all six passed after the route-legend contrast fix and updating the relocated classic-guide test. The remaining skips are not passes. Additional browser checks covered print/download, actual modal imagery and forced optimizer failure. Both local and production crawls validated 94 addresses, 14 attributed images and 14 decoded QR destinations with zero failures. Real report persistence, replay/conflict and protected admin read passed locally and in production; only the verification rows were removed. See [release evidence, limits and jury flow](RELEASE_2026_11_28.md).
+
 ## Shared component identity — 27 November 2026
 
 - Replaced independent homepage/internal navigation and footers with the same components. Added a shared editorial hero for seven page families, common action/field/panel contracts, photographic cards and utility-page treatment. Kept the opening book, real Three.js library and original functional contracts. Details: [IDENTITY_SYSTEM.md](IDENTITY_SYSTEM.md).

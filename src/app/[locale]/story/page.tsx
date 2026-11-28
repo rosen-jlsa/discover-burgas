@@ -1,5 +1,5 @@
 import { EditorialHero } from "@/components/EditorialHero";
-import Image from "next/image";
+import Image from "@/components/SafeImage";
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
@@ -53,7 +53,7 @@ const chapterMeta = [
     Icon: Ship,
   },
   {
-    slug: "cathedral",
+    slug: "saints-cyril-methodius-cathedral",
     image: "/images/cathedral.jpg",
     bgAlt: "Катедралният храм „Св. св. Кирил и Методий“ в Бургас",
     enAlt: "Saints Cyril and Methodius Cathedral in Burgas",
@@ -428,3 +428,4 @@ export default async function StoryPage({
     </div>
   );
 }
+

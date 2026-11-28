@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useRef,useState,type CSSProperties,type ReactNode} from "react";
-import Image from "next/image";
+import Image from "@/components/SafeImage";
 import Link from "next/link";
 import {ArrowRight,ArrowUpRight,BookOpen,Check,Compass,MapPin,Menu,Moon,Navigation,Sun,X,Download,Footprints} from "lucide-react";
 import type {Landmark,CulturalRoute,Locale} from "@/types/content";

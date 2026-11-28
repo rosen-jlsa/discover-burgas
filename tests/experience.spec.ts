@@ -107,7 +107,7 @@ test("shared map, place, route and venue pages fit the screen and keep the new n
     ).toBe(true);
     await expect(page.locator(".site-header .brand")).toHaveAttribute(
       "href",
-      "/bg/preview",
+      "/bg",
     );
   }
 });

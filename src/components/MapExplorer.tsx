@@ -1,7 +1,7 @@
 "use client";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/SafeImage";
 import { useSearchParams } from "next/navigation";
 import { directionsUrl } from "@/lib/geo";
 import { useEffect, useMemo, useState, Suspense } from "react";

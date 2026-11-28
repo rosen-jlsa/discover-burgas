@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/SafeImage";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
@@ -26,7 +26,7 @@ export function EditorialHero({
     <section className={`editorial-hero ${image ? "with-photo" : ""}`}>
       <div className="editorial-hero-top">
         <span>DISCOVER BURGAS / {chapter}</span>
-        <Link href={`/${locale}/preview#ds-library`}>
+        <Link href={`/${locale}#ds-library`}>
           {locale === "bg" ? "Обратно в библиотеката" : "Back to the library"}
           <ArrowUpRight size={16} />
         </Link>

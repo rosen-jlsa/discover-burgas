@@ -48,7 +48,7 @@ export default async function MapPage({
                 ? "DISCOVER BURGAS / ЖИВАТА КАРТА"
                 : "DISCOVER BURGAS / THE LIVING MAP"}
             </span>
-            <Link href={`/${locale}/preview#ds-library`}>
+            <Link href={`/${locale}#ds-library`}>
               {bg ? "Обратно в библиотеката" : "Back to the library"}
               <ArrowUpRight size={15} />
             </Link>

@@ -20,7 +20,7 @@ for (const path of [
     await expect(header).toHaveCount(1);
     await expect(header.locator(".experience-brand")).toHaveAttribute(
       "href",
-      "/bg/preview",
+      "/bg",
     );
     await expect(page.locator(".experience-footer:visible")).toHaveCount(1);
     expect(

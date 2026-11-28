@@ -1,6 +1,6 @@
 import {test,expect} from "@playwright/test";
 test("journey selector changes the real route and stays within the viewport",async({page})=>{
- await page.goto("/bg");const collection=page.locator(".discovery-collection");await collection.getByRole("button",{name:"Северен бряг",exact:true}).click();
+ await page.goto("/bg/classic");const collection=page.locator(".discovery-collection");await collection.getByRole("button",{name:"Северен бряг",exact:true}).click();
  await expect(collection.getByRole("button",{name:"Северен бряг",exact:true})).toHaveAttribute("aria-pressed","true");
  await expect(collection.getByRole("link",{name:"Това е моята разходка"})).toHaveAttribute("href","/bg/routes/north-coast-heritage");
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
