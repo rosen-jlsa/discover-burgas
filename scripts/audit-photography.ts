@@ -5,7 +5,7 @@ import { venues } from "../src/data/hospitality";
 const lines = [
   "# Photography register",
   "",
-  "Audited 26 November 2026. Existing photographs remain documentary assets with their recorded licences. No venue photo was copied from Google search or a business website without permission.",
+  "Audited 28 November 2026. Curated photographs were imported from licensed original files, with actual output dimensions recorded below. No venue photo was copied from Pinterest, Google search or a business website without permission.",
   "",
   "## Landmark assets",
   "",
@@ -21,7 +21,7 @@ for (const item of landmarks.filter((p) => p.status === "PUBLISHED"))
   }
 lines.push(
   "",
-  "These assets are currently available and licensed. The existing 1280px regional derivatives are adequate for cards; larger hero/gallery replacements remain an editorial improvement, not a claim that new photography has been acquired.",
+  "The editorial set replaces the former 1280px derivatives with reviewed original/high-resolution source variants processed without enlargement, up to 2800px wide or 3200px high. Supplementary context images retain their existing resolution. Actual dimensions above are measured from the published local assets. Main photographs and additional context photographs form the detail galleries. Selection rationale and remaining rights gaps: [PHOTO_RESEARCH_2026_11_28.md](PHOTO_RESEARCH_2026_11_28.md).",
   "",
   "## Venue rights / identity queue",
   "",

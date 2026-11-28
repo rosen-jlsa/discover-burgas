@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_APP_BUILD_ID: process.env.APP_BUILD_ID || release.id,
     NEXT_PUBLIC_APP_BUILT_AT: process.env.APP_BUILT_AT || release.builtAt,
   },
-  images: { formats: ["image/avif", "image/webp"] },
+  images: { formats: ["image/avif", "image/webp"], qualities: [75, 85] },
   async headers() {
     return [
       {

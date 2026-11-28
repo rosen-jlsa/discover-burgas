@@ -40,6 +40,7 @@ export default function SafeImage(props: ImageProps) {
     <Image
       {...props}
       alt={props.alt}
+      quality={props.quality ?? 85}
       unoptimized={raw}
       onError={(event) => {
         props.onError?.(event);

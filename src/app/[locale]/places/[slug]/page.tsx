@@ -201,30 +201,15 @@ export default async function PlacePage({
           )}
         </div>
       </section>
-      {image && (
-        <section className="shell" style={{ paddingBottom: 90 }}>
-          <div
-            style={{
-              position: "relative",
-              aspectRatio: "16/8",
-              overflow: "hidden",
-              borderRadius: 28,
-            }}
-          >
-            <Image
-              src={image.path}
-              alt={t.name}
-              fill
-              sizes="100vw"
-              style={{ objectFit: "cover" }}
-            />
+      {item.images.length > 0 && (
+        <section className="shell landmark-gallery" aria-label={locale === "bg" ? "Фотографии на мястото" : "Photographs of this place"}>
+          <h2>{locale === "bg" ? "Погледни по-отблизо." : "Take a closer look."}</h2>
+          <div className="landmark-gallery-grid">
+            {item.images.map((photo, index) => <figure key={photo.path}>
+              <div className="landmark-gallery-frame"><Image src={photo.path} alt={`${t.name} — ${locale === "bg" ? "снимка" : "photograph"} ${index + 1}`} fill sizes="(max-width:760px) 90vw, 600px" style={{objectFit:"contain"}} /></div>
+              <figcaption className="experience-photo-credit">{photo.attribution} · <a href={photo.sourceUrl} target="_blank" rel="noreferrer">{locale === "bg" ? "Оригинал и лиценз" : "Original and licence"}</a></figcaption>
+            </figure>)}
           </div>
-          <p className="experience-photo-credit">
-            {image.attribution} ·{" "}
-            <a href={image.sourceUrl} target="_blank" rel="noreferrer">
-              {image.license}
-            </a>
-          </p>
         </section>
       )}
       {item.slug === "arena-burgas" && (

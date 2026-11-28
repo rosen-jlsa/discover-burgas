@@ -1,5 +1,6 @@
-import { landmarkSchema, routeSchema, type Landmark, type CulturalRoute } from "@/types/content";
+import { landmarkSchema, routeSchema, type Landmark, type CulturalRoute, type ImageAsset } from "@/types/content";
 import licensedPhotos from "./landmark-photos.json";
+import galleryPhotos from "./landmark-gallery.json";
 
 const verifiedAt = "2026-10-22";
 const regionalVerifiedAt = "2026-11-14";
@@ -201,7 +202,7 @@ const raw: Landmark[] = [
 
 export const landmarks = raw.map((item) => {
   const photo=licensedPhotos[item.slug as keyof typeof licensedPhotos];
-  return landmarkSchema.parse({...item,images:photo?[photo]:item.images});
+  return landmarkSchema.parse({...item,images:photo?[photo,...((galleryPhotos as Record<string, ImageAsset[]>)[item.slug] || [])]:item.images});
 });
 
 export const routes: CulturalRoute[] = [routeSchema.parse({

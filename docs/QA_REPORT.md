@@ -1,5 +1,11 @@
 # QA report
 
+## Photography upgrade — 28 November 2026
+
+Fourteen main images now use measured 1920–2800 px source variants (portrait masters up to 3200 px high), with nine supplementary gallery images and recorded attribution. Nine main compositions changed. New gallery and card-photo browser tests ran across all five widths. Build, ESLint, TypeScript and 21 unit tests passed. Related browser run: **124 passed, 24 skipped, 2 failed**; the two failures exposed a transient contrast problem while the homepage header faded in. Header arrival now retains full opacity while sliding; **both failed checks passed on rerun**. No skipped check is reported as a pass. Research scope, exact sources and remaining venue permissions: [photography report](PHOTO_RESEARCH_2026_11_28.md). Captures: `screenshots/photography/`.
+
+Production deployment is READY. Only image fields and updated timestamps were synchronized for 14 existing public Supabase records, with a backup and read-back verification. Following CDN/Data-cache refresh, the final live crawl checked **94 addresses, 23 photographs and 14 QR codes with zero failures**. Production modal-photo/print/download/fallback smoke checks passed; Supabase health remains ready.
+
 ## Photographic flip cards — 28 November 2026
 
 Replaced the collection's small canvas books with an HTML photographic discovery deck, reversible story cards and an optional full photo grid. The opening hero book remains. Build, lint and TypeScript passed; **40 browser checks passed across all five configured widths**, including focused accessibility checks on the revealed cards. See [design and validation details](DISCOVERY_CARDS.md). Historical Three.js screenshots and reports below describe the superseded collection.
