@@ -5,6 +5,7 @@ import type {
   SourceReference,
 } from "@/types/content";
 import { venues } from "@/data/hospitality";
+import { venuePhotosFor } from "@/lib/venue-photos";
 
 export type DiscoverablePlace = {
   id: string;
@@ -63,7 +64,9 @@ export function discoveryPlaces(
       summary: v[locale],
       kind: "venue" as const,
       categories: [...v.categories],
-      images: [] as ImageAsset[],
+      image: venuePhotosFor(v.id)[0]?.path,
+      images: venuePhotosFor(v.id),
+      credit: venuePhotosFor(v.id)[0]?.attribution,
       href: `/${locale}/venues/${v.id}`,
       navigation: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.search)}`,
       source: v.url,

@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Coffee, Utensils, Wine } from "lucide-react";
 import type { Locale } from "@/types/content";
 import { mapsSearch } from "@/data/hospitality";
+import Image from "@/components/SafeImage";
+import { venuePhotosFor } from "@/lib/venue-photos";
 
 type PhotoData = {
   photoUri: string;
@@ -38,7 +40,7 @@ export function GoogleVenuePhoto({
     kind === "nightlife" ? Wine : kind === "coffee" ? Coffee : Utensils;
 
   useEffect(() => {
-    if (!enabled || requested.current === venueId || !container.current) return;
+    if (venuePhotosFor(venueId).length || !enabled || requested.current === venueId || !container.current) return;
     const element = container.current;
     let active = true;
     const load = async () => {
@@ -77,6 +79,12 @@ export function GoogleVenuePhoto({
     };
   }, [venueId, enabled]);
 
+  const licensed = venuePhotosFor(venueId)[0];
+  if (licensed) return <div className={`google-venue-photo ${kind}`}>
+    <Image src={licensed.path} alt={venueName} fill sizes="(max-width:700px) 90vw, 600px" />
+    <a className="google-photo-credit" href={licensed.sourceUrl} target="_blank" rel="noreferrer">{licensed.attribution}<ArrowUpRight size={13} /></a>
+    <div className="google-photo-authors"><a className="google-photo-author" href={licensed.licenseUrl} target="_blank" rel="noreferrer">{licensed.license}</a></div>
+  </div>;
   return (
     <div ref={container} className={`google-venue-photo ${kind}`}>
       {photo?.venueId === venueId ? (
