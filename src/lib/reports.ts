@@ -1,4 +1,5 @@
 import "server-only";
+import { requiresSupabase } from "@/lib/production-config";
 
 import { getSupabaseAdminClient } from "@/lib/supabase";
 import { reportRequestHash } from "@/lib/report-hash";
@@ -30,7 +31,7 @@ async function removeExpiredReports(admin: NonNullable<ReturnType<typeof getSupa
 
 export async function addReport(input: NewReport, idempotencyKey: string) {
   const requestHash = reportRequestHash(input);
-  const admin = process.env.CONTENT_BACKEND === "supabase" ? getSupabaseAdminClient() : undefined;
+  const admin = requiresSupabase() ? getSupabaseAdminClient() : undefined;
   if (admin) {
     await removeExpiredReports(admin);
     const existing = await admin.from("issue_reports")
@@ -59,7 +60,7 @@ export async function addReport(input: NewReport, idempotencyKey: string) {
     return { kind: "created" as const, report: mapRow(data) };
   }
 
-  if (process.env.CONTENT_BACKEND === "supabase") throw new Error("Server-only Supabase report storage is unavailable.");
+  if (requiresSupabase()) throw new Error("Server-only Supabase report storage is unavailable.");
   const existing = reports.find((report) => report.idempotencyKey === idempotencyKey);
   if (existing) return existing.requestHash === requestHash ? { kind: "replay" as const, report: existing } : { kind: "conflict" as const };
   const report: StoredReport = { ...input, id: crypto.randomUUID(), createdAt: new Date().toISOString(), status: "new", idempotencyKey, requestHash };
@@ -69,7 +70,7 @@ export async function addReport(input: NewReport, idempotencyKey: string) {
 }
 
 export async function getReports() {
-  const admin = process.env.CONTENT_BACKEND === "supabase" ? getSupabaseAdminClient() : undefined;
+  const admin = requiresSupabase() ? getSupabaseAdminClient() : undefined;
   if (admin) {
     await removeExpiredReports(admin);
     const { data, error } = await admin.from("issue_reports")
@@ -77,5 +78,6 @@ export async function getReports() {
     if (error) throw new Error(`Could not load reports: ${error.message}`);
     return data.map(mapRow);
   }
+  if (requiresSupabase()) throw new Error("Server-only Supabase report storage is unavailable.");
   return [...reports];
 }
