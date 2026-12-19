@@ -1,4 +1,5 @@
 import "server-only";
+import { requiresSupabase } from "@/lib/production-config";
 
 import { landmarks as manifestLandmarks, routes as manifestRoutes } from "@/data/landmarks";
 import { haversineKm } from "@/lib/geo";
@@ -28,7 +29,7 @@ function rowToLandmark(row: LandmarkRow): Landmark {
 }
 
 function manifestFallbackEnabled() {
-  return process.env.CONTENT_BACKEND !== "supabase";
+  return !requiresSupabase();
 }
 
 export async function loadPublishedLandmarks(): Promise<Landmark[]> {

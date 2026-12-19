@@ -1,4 +1,5 @@
 import "server-only";
+import { requiresSupabase } from "@/lib/production-config";
 
 import { createHmac } from "node:crypto";
 import { getSupabaseAdminClient } from "@/lib/supabase";
@@ -46,9 +47,9 @@ export async function consumeRateLimit(
   windowSeconds: number,
 ) {
   const key = fingerprint(request, action);
-  const admin = process.env.CONTENT_BACKEND === "supabase" ? getSupabaseAdminClient() : undefined;
+  const admin = requiresSupabase() ? getSupabaseAdminClient() : undefined;
   if (!admin) {
-    if (process.env.CONTENT_BACKEND === "supabase") throw new Error("Supabase rate limiting is unavailable.");
+    if (requiresSupabase()) throw new Error("Supabase rate limiting is unavailable.");
     return consumeMemory(`${action}:${key}`, limit, windowSeconds);
   }
   const { data, error } = await admin.rpc("consume_request_rate_limit", {
