@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 import { buildContentSecurityPolicy } from "./src/lib/security-policy";
 
+import { assertProductionConfig } from "./src/lib/production-config";
+
+assertProductionConfig();
 const contentSecurityPolicy = buildContentSecurityPolicy();
 
 const nextConfig: NextConfig = {
