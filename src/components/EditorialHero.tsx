@@ -49,7 +49,7 @@ export function EditorialHero({
               src={image.src}
               alt={image.alt}
               fill
-              priority
+              fetchPriority="high"
               sizes="(max-width:760px) 90vw, 45vw"
             />
             <figcaption>{image.credit}</figcaption>

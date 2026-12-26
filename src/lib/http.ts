@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 export const noStore = { "Cache-Control": "private, no-store, max-age=0" };
-export const publicCache = { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=3600" };
+export const publicCache = { "Cache-Control": "public, max-age=0, must-revalidate" };
 
 export type ApiErrorCode = "INVALID_REQUEST" | "NOT_FOUND" | "UNAUTHORIZED" | "RATE_LIMITED" | "CONFLICT" | "UNAVAILABLE";
 

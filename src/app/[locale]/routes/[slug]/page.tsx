@@ -11,7 +11,7 @@ import {
 import { notFound } from "next/navigation";
 import { MapExplorer } from "@/components/MapExplorer";
 import { NavigationLinks } from "@/components/NavigationLinks";
-import { loadPublishedLandmarks, loadRoute } from "@/lib/backend";
+import { loadRoute, loadRouteWithStops } from "@/lib/backend";
 import { isLocale } from "@/types/content";
 
 export async function generateMetadata({
@@ -40,16 +40,10 @@ export default async function RoutePage({
 }) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
-  const [route, all] = await Promise.all([
-    loadRoute(slug),
-    loadPublishedLandmarks(),
-  ]);
-  if (!route) notFound();
+  const result = await loadRouteWithStops(slug);
+  if (!result) notFound();
+  const { route, bySlug, items } = result;
   const bg = locale === "bg";
-  const bySlug = new Map(all.map((item) => [item.slug, item]));
-  const items = route.stops
-    .map((s) => bySlug.get(s.landmarkSlug))
-    .filter((item) => item !== undefined);
   const walking = route.transportMode === "WALKING";
   const modeLabel = walking
     ? bg

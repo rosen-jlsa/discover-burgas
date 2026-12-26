@@ -1747,7 +1747,7 @@ body { background:var(--esc-paper);color:var(--esc-ink); }
 .offline-story h3 { font-weight:750;margin-top:24px; }
 .offline-story .image-credit { font-size:.75rem;line-height:1.5;overflow-wrap:anywhere; }
 .offline-story summary { cursor:pointer;font-size:1.1rem;font-weight:800; }
-.offline-story-photo { display:block;width:100%;max-height:450px;object-fit:contain;margin-top:20px;border-radius:12px; }
+.offline-story-photo { display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:450px;object-fit:contain;margin-top:20px;border-radius:12px; }
 .offline-save { margin-top:28px; }
 .offline-save p { min-height:24px;font-size:.85rem; }
 .pwa-update { position:fixed;z-index:2000;bottom:18px;left:50%;transform:translateX(-50%);width:min(600px,calc(100% - 28px));padding:20px;background:#fff;border:1px solid #d5c6f0;box-shadow:0 16px 65px #17072f30;border-radius:20px;display:flex;flex-wrap:wrap;gap:12px; }
