@@ -10,7 +10,7 @@ export async function GET() {
   let database: "ready" | "fallback" | "error" = backend === "manifest" ? "fallback" : "error";
   if (backend === "supabase") {
     try {
-      const client = getSupabaseReadClient();
+      const client = getSupabaseReadClient({ fresh: true });
       if (client) {
         const { error } = await client.from("landmarks").select("id", { count: "exact", head: true }).eq("status", "PUBLISHED").abortSignal(AbortSignal.timeout(5000));
         if (!error) database = "ready";

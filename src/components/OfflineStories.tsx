@@ -12,7 +12,7 @@ function SavedPhoto({story}:{story:OfflineStory}){
   useEffect(()=>{if(!story.photo||!image.current)return;const value=URL.createObjectURL(story.photo);image.current.src=value;return()=>URL.revokeObjectURL(value);},[story]);
   // Offline blobs cannot go through the server image optimizer.
   // eslint-disable-next-line @next/next/no-img-element
-  return story.photo?<img ref={image} className="offline-story-photo" alt={story.name}/>:null;
+  return story.photo?<img ref={image} className="offline-story-photo" width={640} height={480} loading="lazy" alt={story.name}/>:null;
 }
 export function OfflineStories({locale="bg"}:{locale?:"bg"|"en"}){
   const [stories,setStories]=useState<OfflineStory[]>([]);const [state,setState]=useState("loading");const bg=locale==="bg";

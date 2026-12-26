@@ -17,3 +17,6 @@ platforms/android/project/local.properties
 *.keystore
 *.jks
 **/signing.local.json
+.build-release.json
+.vercel
+.env*

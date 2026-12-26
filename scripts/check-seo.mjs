@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-const base=new URL(process.argv[2]||"http://localhost:3000");
+const base=new URL(process.argv[2]||"http://localhost:3001");
 async function get(path){const response=await fetch(new URL(path,base));assert.equal(response.status,200,`${path}: HTTP ${response.status}`);return response.text();}
 const robots=await get("/robots.txt");assert.match(robots,/Sitemap: https?:\/\//);assert.match(robots,/Disallow: \/admin/);assert.doesNotMatch(robots,/Disallow: \/\s*$/m);
 const sitemap=await get("/sitemap.xml");assert.match(sitemap,/xhtml:link/);assert.match(sitemap,/\/bg\/install/);assert.doesNotMatch(sitemap,/<loc>[^<]*\/(?:api|admin)\b/);

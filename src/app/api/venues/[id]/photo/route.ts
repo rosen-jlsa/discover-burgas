@@ -1,3 +1,4 @@
+import {venuePhotoIdentities} from "@/data/venue-photo-identities";
 import { NextResponse } from "next/server";
 import { venues } from "@/data/hospitality";
 
@@ -29,33 +30,13 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   if (!apiKey) return noStoreJson({ error: "Google Places photos are not configured" }, 503);
 
   try {
-    const searchResponse = await fetch("https://places.googleapis.com/v1/places:searchText", {
-      method: "POST",
-      cache: "no-store",
-      signal: AbortSignal.timeout(8000),
-      headers: {
-        "Content-Type": "application/json",
-        "X-Goog-Api-Key": apiKey,
-        "X-Goog-FieldMask": "places.displayName,places.photos.name,places.photos.authorAttributions,places.photos.googleMapsUri,places.googleMapsUri",
-      },
-      body: JSON.stringify({ textQuery: venue.search, languageCode: "bg" }),
-    });
-    if (!searchResponse.ok) return noStoreJson({ error: "Google Places search failed" }, 502);
-    const searchData = await searchResponse.json() as GoogleSearchResult;
-    const place = searchData.places?.find((candidate) => candidate.photos?.[0]?.name);
-    const photo = place?.photos?.[0];
-    if (!place || !photo?.name || !photo.name.startsWith("places/") || !place.googleMapsUri?.startsWith("https://")) {
-      return noStoreJson({ error: "No Google Places photo is available for this venue" }, 404);
-    }
-    const distinctiveTokens: Record<string, string[]> = {
-      "ti-bar": ["ti"], neptun: ["neptun"], "fabric-club": ["fabric"], "dock-5": ["dock"],
-      "rubik-84": ["rubik"], "hashtag-culture": ["hashtag"], "la-ferme": ["ferme"],
-      norma: ["norma"], "old-pub": ["old"], broadway: ["broadway"],
-    };
-    const distinctNameTokens = distinctiveTokens[id] ?? [];
-    const matchedName = place.displayName?.text?.toLocaleLowerCase() ?? "";
-    if (!distinctNameTokens.some((token) => matchedName.includes(token))) return noStoreJson({ error: "Google Places returned a different venue" }, 404);
-
+    const identity=venuePhotoIdentities[id];
+    if(!identity)return noStoreJson({error:"This venue's Google Place identity has not been verified"},503);
+    const response=await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(identity.placeId)}`,{cache:"no-store",signal:AbortSignal.timeout(8000),headers:{"X-Goog-Api-Key":apiKey,"X-Goog-FieldMask":"id,displayName,photos.name,photos.authorAttributions,photos.googleMapsUri,googleMapsUri"}});
+    if(!response.ok)return noStoreJson({error:"Verified place could not be loaded"},502);
+    const place=await response.json() as NonNullable<GoogleSearchResult["places"]>[number];
+    const photo=place.photos?.[0];
+    if(!photo?.name?.startsWith(`places/${identity.placeId}/photos/`)||!place.googleMapsUri?.startsWith("https://"))return noStoreJson({error:"No verified venue photo available"},404);
     const photoUrl = new URL(`https://places.googleapis.com/v1/${photo.name}/media`);
     photoUrl.searchParams.set("maxWidthPx", "1200");
     photoUrl.searchParams.set("skipHttpRedirect", "true");

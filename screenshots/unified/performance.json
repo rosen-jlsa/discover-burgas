@@ -1,0 +1,12 @@
+{
+  "recordedAt": "2026-11-26T18:58:41.511Z",
+  "browser": "156.0.8078.4",
+  "viewport": "390×844",
+  "cpuSlowdown": 4,
+  "method": "Chromium emulation on this host; requestAnimationFrame intervals during one shelf transition, not physical-device FPS or GPU time.",
+  "medianFrameIntervalMs": 16.700000000000728,
+  "p95FrameIntervalMs": 33.399999999999636,
+  "pausedIdleDrawCallsPerSecond": 0,
+  "offscreenDrawCallsPerSecond": 0,
+  "desktopPageErrors": []
+}

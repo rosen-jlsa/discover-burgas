@@ -1,32 +1,106 @@
 "use client";
-
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Compass, Languages, Menu } from "lucide-react";
+import { Suspense } from "react";
+import { ArrowUpRight, Menu } from "lucide-react";
+import { LanguageLink } from "./LanguageLink";
 import type { Locale } from "@/types/content";
-import { copy } from "@/lib/ui";
 
-export function Header({ locale }: { locale: Locale }) {
-  const pathname = usePathname();
-  const other = locale === "bg" ? "en" : "bg";
-  const otherPath = pathname.replace(/^\/(bg|en)/, `/${other}`);
-  const t = copy[locale];
-  return <header className="site-header">
-    <div className="shell header-inner">
-      <Link className="brand" href={`/${locale}`} aria-label={locale === "bg" ? "Открий Бургас — начало" : "Discover Burgas — home"}>
-        <span className="brand-mark"><Compass size={24}/></span><span>{locale === "bg" ? "ОТКРИЙ" : "DISCOVER"}<br/><b>{locale === "bg" ? "БУРГАС" : "BURGAS"}</b></span>
+export function Header({
+  locale,
+  studio = false,
+}: {
+  locale: Locale;
+  studio?: boolean;
+}) {
+  const bg = locale === "bg",
+    path = usePathname();
+  const links = [
+    ["preview", bg ? "Начало" : "Home"],
+    ["map", bg ? "Карта" : "Map"],
+    ["routes/burgas-centre-stories", bg ? "Маршрут" : "Route"],
+    ["eat", bg ? "Хапване" : "Dining"],
+    ["stay", bg ? "Нощувки" : "Stays"],
+    ["story", bg ? "История" : "Story"],
+    ["demo", bg ? "Демо" : "Demo"],
+  ];
+  return (
+    <header
+      className={`${studio ? "ds-header" : "site-header"} experience-header`}
+    >
+      <Link
+        className="experience-brand brand"
+        href={`/${locale}`}
+        title={bg ? "Към началото" : "Go to home"}
+      >
+        <strong>
+          {bg ? "Открий Бургас" : "Discover Burgas"}
+          <span className="experience-brand-dot" aria-hidden="true">
+            .
+          </span>
+        </strong>
+        <span aria-hidden="true">
+          {bg ? "Всяко място има история." : "Every place has a story."}
+        </span>
       </Link>
-      <nav className="desktop-nav" aria-label={locale === "bg" ? "Основна навигация" : "Primary navigation"}>
-        <Link href={`/${locale}`}>{t.navHome}</Link><Link href={`/${locale}/map`}>{t.navMap}</Link>
-        <Link href={`/${locale}/routes/burgas-centre-stories`}>{t.navRoute}</Link><Link href={`/${locale}/eat`}>{locale === "bg" ? "Хапване" : "Dining"}</Link><Link href={`/${locale}/stay`}>{locale === "bg" ? "Нощувки" : "Stays"}</Link><Link href={`/${locale}/story`}>{locale === "bg" ? "История" : "Story"}</Link><Link href={`/${locale}/demo`}>{t.navDemo}</Link>
+      <nav
+        className="experience-primary"
+        aria-label={bg ? "Основна навигация" : "Primary navigation"}
+      >
+        <Link
+          href={`/${locale}`}
+          aria-current={path.endsWith("/preview") ? "page" : undefined}
+        >
+          {bg ? "Начало" : "Home"}
+        </Link>
+        <Link href={`/${locale}#ds-library`}>
+          {bg ? "Места" : "Places"}
+        </Link>
+        <Link
+          href={`/${locale}/map`}
+          aria-current={path.endsWith("/map") ? "page" : undefined}
+        >
+          {bg ? "Карта" : "Map"}
+        </Link>
       </nav>
-      <div className="header-actions">
-        <Link className="language" href={otherPath}><Languages size={17}/>{other.toUpperCase()}</Link>
-        <details className="mobile-menu"><summary aria-label={locale === "bg" ? "Отвори меню" : "Open menu"}><Menu/></summary><nav>
-          <Link href={`/${locale}`}>{t.navHome}</Link><Link href={`/${locale}/map`}>{t.navMap}</Link><Link href={`/${locale}/story`}>{locale === "bg" ? "История" : "Story"}</Link>
-          <Link href={`/${locale}/routes/burgas-centre-stories`}>{t.navRoute}</Link><Link href={`/${locale}/eat`}>{locale === "bg" ? "Хапване" : "Dining"}</Link><Link href={`/${locale}/stay`}>{locale === "bg" ? "Нощувки" : "Stays"}</Link><Link href={`/${locale}/demo`}>{t.navDemo}</Link>
-        </nav></details>
+      <div className="experience-header-actions">
+        <Suspense>
+          <LanguageLink locale={locale} className="experience-language" />
+        </Suspense>
+        <details
+          className="experience-menu"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.currentTarget.open = false;
+              event.currentTarget.querySelector("summary")?.focus();
+            }
+          }}
+        >
+          <summary aria-label={bg ? "Отвори меню" : "Open menu"}>
+            <Menu size={20} />
+          </summary>
+          <nav
+            aria-label={bg ? "Всички раздели" : "All sections"}
+            onClick={(event) => {
+              if ((event.target as HTMLElement).closest("a"))
+                event.currentTarget.closest("details")!.open = false;
+            }}
+          >
+            {links.map(([slug, label]) => (
+              <Link
+                key={slug}
+                href={`/${locale}/${slug}`}
+                aria-current={
+                  path === `/${locale}/${slug}` ? "page" : undefined
+                }
+              >
+                {label}
+                <ArrowUpRight size={16} />
+              </Link>
+            ))}
+          </nav>
+        </details>
       </div>
-    </div>
-  </header>;
+    </header>
+  );
 }

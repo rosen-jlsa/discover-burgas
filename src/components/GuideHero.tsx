@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/SafeImage";
 import Link from "next/link";
 import { ArrowUpRight, BookOpenText, Compass, Map, ScanLine } from "lucide-react";
 import type { Locale } from "@/types/content";
@@ -37,7 +37,7 @@ export function GuideHero({ locale }: { locale: Locale }) {
             <div className="aevo-app-bar"><span className="aevo-app-mark"><Compass size={17}/></span><b>{bg ? "ОТКРИЙ" : "DISCOVER"}</b><Link href={`/${locale}/map`} aria-label={bg ? "Отвори картата" : "Open the map"}><Map size={18}/></Link></div>
             <div className="aevo-phone-greeting"><small>{bg ? "ИСТОРИЯ ОТ ЗАЛИВА" : "A STORY FROM THE BAY"}</small><span>{bg?"С лодка":"By boat"}</span></div>
             <Link className="aevo-phone-place" href={`/${locale}/places/st-anastasia-island`}>
-              <div className="aevo-phone-photo"><Image src="/images/island.jpg" alt={bg ? "Остров Света Анастасия в Бургаския залив" : "St. Anastasia Island in Burgas Bay"} fill sizes="280px" priority/></div>
+              <div className="aevo-phone-photo"><Image src="/images/island.jpg" alt={bg ? "Остров Света Анастасия в Бургаския залив" : "St. Anastasia Island in Burgas Bay"} fill sizes="280px" fetchPriority="high"/></div>
               <div className="aevo-phone-place-copy"><small>{bg ? "ОСТРОВ · БУРГАСКИ ЗАЛИВ" : "ISLAND · BURGAS BAY"}</small><strong>{bg ? "Света Анастасия" : "St. Anastasia"}<ArrowUpRight size={17}/></strong><span>{bg ? "Морска история, на една лодка разстояние." : "A maritime story, a boat ride away."}</span></div>
             </Link>
             <div className="aevo-phone-quick"><Link href={`/${locale}/places/st-anastasia-island`}><ScanLine size={15}/>{bg ? "Открий мястото" : "Explore this place"}<ArrowUpRight size={14}/></Link><FavoriteButton slug="st-anastasia-island" locale={locale}/></div>

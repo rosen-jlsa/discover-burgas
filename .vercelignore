@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.git
+.next
+node_modules
+artifacts
+screenshots
+test-results
+playwright-report
+platforms/android/project
+platforms/android/node_modules
+*.log
+*.tsbuildinfo
+.build-release.json
+

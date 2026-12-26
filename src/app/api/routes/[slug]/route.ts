@@ -1,7 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 
 import { localeQuerySchema, slugSchema } from "@/lib/api-validation";
-import { loadLandmark, loadRoute } from "@/lib/backend";
+import { loadRouteWithStops } from "@/lib/backend";
 import { apiError, publicCache } from "@/lib/http";
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
@@ -10,11 +10,12 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const parsedQuery = localeQuerySchema.safeParse(Object.fromEntries(request.nextUrl.searchParams));
   if (!parsedSlug.success || !parsedQuery.success) return apiError("Invalid route request", 400, "INVALID_REQUEST");
   try {
-    const route = await loadRoute(parsedSlug.data);
-    if (!route) return apiError("Route not found", 404, "NOT_FOUND");
+    const result = await loadRouteWithStops(parsedSlug.data);
+    if (!result) return apiError("Route not found", 404, "NOT_FOUND");
+    const { route, items } = result;
     const locale = parsedQuery.data.locale;
-    const stops = await Promise.all(route.stops.map(async (stop, index) => {
-      const landmark = await loadLandmark(stop.landmarkSlug);
+    const stops = route.stops.map((stop, index) => {
+      const landmark = items[index];
       return {
         position: index + 1,
         landmarkSlug: stop.landmarkSlug,
@@ -27,7 +28,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
           longitude: landmark.longitude,
         } : null,
       };
-    }));
+    });
     return NextResponse.json({
       id: route.id,
       slug: route.slug,

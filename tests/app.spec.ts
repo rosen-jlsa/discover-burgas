@@ -3,8 +3,8 @@ import AxeBuilder from "@axe-core/playwright";
 
 test("Bulgarian discovery journey", async ({ page }) => {
   await page.goto("/bg");
-  await expect(page.getByRole("heading", { name: /Градът отблизо/ })).toBeVisible();
-  await page.getByRole("link", { name: "Разгледай картата" }).first().click();
+  await expect(page.getByRole("heading", { name: /ОТКРИЙ.*ИСТОРИЯТА.*НА БУРГАС/ })).toBeVisible();
+  await page.getByRole("link", { name: "Разгледай интерактивната карта" }).first().click();
   await expect(page).toHaveURL(/\/bg\/map/);
   await page.getByPlaceholder("Търси място или история…").fill("Акве");
   await expect(page.getByText("Туристически комплекс „Акве Калиде“").first()).toBeVisible();
@@ -22,7 +22,7 @@ test("stable QR route redirects and English switch works", async ({ page }) => {
   await page.goto("/places/aquae-calidae");
   await expect(page).toHaveURL(/\/(bg|en)\/places\/aquae-calidae/);
   const currentEnglish = page.url().includes("/en/");
-  await page.getByRole("link", { name: currentEnglish ? /BG/ : /EN/ }).click();
+  await page.getByRole("link", { name: currentEnglish ? "Превключи на български" : "Switch to English" }).click();
   await expect(page).toHaveURL(new RegExp(`/${currentEnglish ? "bg" : "en"}/places/aquae-calidae`));
 });
 
@@ -48,6 +48,8 @@ test("map keeps a useful fallback when geolocation is denied", async ({ page, co
 
 test("regional discovery separates Burgas from destinations around the city", async ({ page }) => {
   await page.goto("/bg/map");
+  await expect(page.getByRole("textbox", { name: "Търси", exact: true })).toBeVisible();
+  if (page.viewportSize()!.width <= 700) await page.getByRole("button", { name: "Филтри", exact: true }).click();
   await page.getByRole("button", { name: "Около Бургас", exact: true }).click();
   await page.getByRole("button", { name: "Списък" }).click();
   await expect(page.getByRole("heading", { name: "Старинен Несебър" })).toBeVisible();
@@ -122,7 +124,7 @@ test("keyboard users can skip directly to the main content", async ({ page }) =>
 
 test("history story is localized and source-backed", async ({ page }) => {
   await page.goto("/bg/story");
-  await expect(page.getByRole("heading", { level: 1, name: "Езера. Пристанище. Бургас." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Преди нас. И след нас." })).toBeVisible();
   await expect(page.getByRole("link", { name: /Историческа справка/ })).toHaveAttribute("href", /burgas\.bg/);
 });
 
@@ -140,7 +142,7 @@ test("admin health dashboard stays locked without its token", async ({ page }) =
 });
 
 test("interactive phone guide explains the four-step journey", async ({ page }) => {
-  await page.goto("/bg");
+  await page.goto("/bg/classic");
   await page.waitForLoadState("networkidle");
   const journey=page.locator(".scroll-journey");
   const scrollToStep=async (progress:number)=>{await journey.evaluate((element,progress)=>{const top=element.getBoundingClientRect().top+window.scrollY;window.scrollTo({top:top+(element.getBoundingClientRect().height-window.innerHeight)*progress,behavior:"instant"});},progress);};

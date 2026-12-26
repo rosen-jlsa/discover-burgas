@@ -1,6 +1,7 @@
 // Public factual summaries, verified against each venue's own website on 2026-10-26.
 // No third-party photos, reviews, availability, prices or coordinates are copied.
 export const venues = [
+  {id:"marrakesh-beach-club",name:"Marrakesh Beach Bar & Club",categories:["summer","seaside","nightlife"],url:"https://www.instagram.com/marrakesh.club/",bg:"Плажен бар и клуб на Северния плаж в Бургас. Провери сезона и програмата директно с екипа преди посещение.",en:"A beach bar and club on Burgas North Beach. Confirm the season and programme directly with the venue before visiting.",search:"Marrakesh Beach Bar Club North Beach Burgas",checked:"2026-11-26"},
   { id: "ti-bar", name: "Ti Bar & Kitchen", categories: ["coffee", "dinner"], url: "https://ti-bar.com/bg/za-nas",
     bg: "Бар и кухня в центъра на Бургас, с предложения за кафе, десерти и хранене.",
     en: "A bar and kitchen in central Burgas, with coffee, desserts and dining.",

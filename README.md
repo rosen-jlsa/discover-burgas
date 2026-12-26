@@ -1,4 +1,7 @@
-![Discover Burgas — cultural discovery guide](screenshots/aevo-inspired/home-1440.png)
+> **Публикувана версия — 28 ноември 2026:** [отвори приложението](https://discover-burgas.vercel.app/bg) · [локално: localhost:3001](http://localhost:3001/bg). Новият дизайн е основната начална страница. [Промени, проверки и демонстрационен сценарий](docs/RELEASE_2026_11_28.md) · [QA](docs/QA_REPORT.md) · [Фотографски опис](docs/PHOTOGRAPHY_REGISTER.md).
+>
+> Заведенията все още използват ясно обозначени илюстративни корици до осигуряване на права за фотографии. Не представяме автоматичните проверки като пълна сертификация или физическо сканиране от телефон.
+![Discover Burgas — current release](screenshots/release/desktop-home.png)
 
 # Открий Бургас / Discover Burgas
 
@@ -11,6 +14,8 @@ Bulgarian-first, mobile-first cultural discovery platform built for a competitio
 This repository is an independent competition prototype. It does not claim endorsement by Burgas Municipality or any cultural institution, and the printable signs are proposals—not installed infrastructure.
 
 ## Preview
+
+The four-step phone walkthrough now uses continuous, reversible scroll storytelling with a static reduced-motion fallback. See [implementation and validation](docs/SCROLL_STORYTELLING.md) and [actual stage screenshots](screenshots/journey-v2/).
 
 The live demo uses a bright, product-led presentation inspired by the layout and storytelling rhythm of modern app launch sites: concise promise, a real mobile-place preview, restrained spectral motion, and spacious feature sections. Discover Burgas keeps its own writing, heritage photography, data, and brand. The design rules are in [docs/DESIGN_DIRECTION.md](docs/DESIGN_DIRECTION.md).
 

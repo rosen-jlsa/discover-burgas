@@ -1,5 +1,61 @@
 # QA report
 
+## Photography upgrade — 28 November 2026
+
+Fourteen main images now use measured 1920–2800 px source variants (portrait masters up to 3200 px high), with nine supplementary gallery images and recorded attribution. Nine main compositions changed. New gallery and card-photo browser tests ran across all five widths. Build, ESLint, TypeScript and 21 unit tests passed. Related browser run: **124 passed, 24 skipped, 2 failed**; the two failures exposed a transient contrast problem while the homepage header faded in. Header arrival now retains full opacity while sliding; **both failed checks passed on rerun**. No skipped check is reported as a pass. Research scope, exact sources and remaining venue permissions: [photography report](PHOTO_RESEARCH_2026_11_28.md). Captures: `screenshots/photography/`.
+
+Production deployment is READY. Only image fields and updated timestamps were synchronized for 14 existing public Supabase records, with a backup and read-back verification. Following CDN/Data-cache refresh, the final live crawl checked **94 addresses, 23 photographs and 14 QR codes with zero failures**. Production modal-photo/print/download/fallback smoke checks passed; Supabase health remains ready.
+
+## Photographic flip cards — 28 November 2026
+
+Replaced the collection's small canvas books with an HTML photographic discovery deck, reversible story cards and an optional full photo grid. The opening hero book remains. Build, lint and TypeScript passed; **40 browser checks passed across all five configured widths**, including focused accessibility checks on the revealed cards. See [design and validation details](DISCOVERY_CARDS.md). Historical Three.js screenshots and reports below describe the superseded collection.
+
+## Production release — 28 November 2026
+
+The current studio is live at https://discover-burgas.vercel.app/bg. Production health reports Supabase ready. Local build, lint, TypeScript and 21 unit tests passed. Full browser run: 235 passed, 29 skipped, 6 failed; the six were investigated and all six passed after the route-legend contrast fix and updating the relocated classic-guide test. The remaining skips are not passes. Additional browser checks covered print/download, actual modal imagery and forced optimizer failure. Both local and production crawls validated 94 addresses, 14 attributed images and 14 decoded QR destinations with zero failures. Real report persistence, replay/conflict and protected admin read passed locally and in production; only the verification rows were removed. See [release evidence, limits and jury flow](RELEASE_2026_11_28.md).
+
+## Shared component identity — 27 November 2026
+
+- Replaced independent homepage/internal navigation and footers with the same components. Added a shared editorial hero for seven page families, common action/field/panel contracts, photographic cards and utility-page treatment. Kept the opening book, real Three.js library and original functional contracts. Details: [IDENTITY_SYSTEM.md](IDENTITY_SYSTEM.md).
+- Production build passed with TypeScript checking and 88 static pages. Lint and explicit TypeScript checks passed. Unit suite: **21 passed in 10 files**.
+- Complete browser regression: **236 passed, 29 explicitly skipped, 0 failed** (2.6 minutes). Includes **45 identity checks** across nine pages and five widths, plus the existing QR, favorites, mapping, bilingual, PWA, scroll, reduced-motion and accessibility scenarios. Local log: `artifacts/identity-regression-final.log`.
+- After the final scoped utility-state styling: **2 additional utility checks passed** (7.7 seconds), covering report, privacy, sources, install and a genuine missing-landmark 404 at desktop/mobile widths. Log: `artifacts/identity-utilities.log`.
+- Confirmed in the user's browser that the shared homepage menu opens, navigates to Stays, closes on navigation and returns to the homepage. Added Escape/focus restoration in the same component. The tab was refreshed to the current local build.
+- Actual rendered screenshots: `screenshots/identity/`. Fixed legacy forced purple source links, inherited white panels, pale badges, photograph-credit contrast and archive-home sections. Corrected an obsolete exact accessible-label test after removing the conflicting label from photographic cards. Removed duplicate screenshot output from a functional test after Windows reported a file lock; identity screenshots remain independently captured.
+- Automated accessibility is not a complete manual WCAG certification. No physical-device validation, production backend certification or deployment is claimed. Existing venue-photo permissions remain unresolved.
+
+## Map as a homepage chapter — 27 November 2026
+
+Replaced the remaining atlas-specific hero structure with the homepage's ink/paper/peach editorial treatment, floating capsule navigation, a shorter introduction and a library return link. The map itself retains normal OpenStreetMap tiles and attribution. Results now include licensed local thumbnails, correct two-digit numbering and source credit on selection. Kept search, geographic/category filters, map/list, marker selection, navigation and locale context.
+
+- Production build (including TypeScript): passed. Lint: passed.
+- Focused existing regression: 21 passed, 4 skipped (22.7 s), covering map geolocation denial, regional filtering, five responsive layouts, language context and desktop accessibility.
+- New map-design acceptance check: 5 passed at 375/390/768/1024/1440 px. Includes axe with the mobile filter panel open, no horizontal overflow, exact theme, result selection and real detail URL. Found and fixed a legacy tablet rule hiding the results list.
+- Actual screenshots: `screenshots/map-studio/`. Local production server restarted and the user's `/bg/map` tab refreshed; the initially open tab showed the earlier theme before refresh. No public deployment.
+
+## Unified demo and real 3D library — 26 November 2026
+
+- Production build: passed, including TypeScript and 88 generated static pages. Explicit `npm run typecheck`: passed.
+- `npm run lint`: passed. `npm test`: **21 passed in 10 files**.
+- Full regression after shared-theme, mobile-map and gesture fixes: **186 passed, 29 skipped, 0 failed** (2.0 minutes). Log: `artifacts/unified-regression-final.log` (local, ignored by Git).
+- Final targeted regression after font/attribution and navigation-color polish: **26 passed, 4 skipped, 0 failed** (48.3 seconds). Covers Three.js opening, context loss, reduced motion, dragging, landscape and automated accessibility across the configured widths. Log: `artifacts/unified-polish-check.log`.
+- The skipped cases remain explicitly skipped in the test definitions; they are not passes. Browser tests use the manifest backend and do not certify the production database.
+- Checked widths: 375, 390, 768, 1024, 1440 px, plus 844×390 landscape. Screenshots: `screenshots/unified/`; actual rendered video: `screenshots/unified/walkthrough.webm`.
+- Actual capture ran without desktop page errors. Chromium 156.0.8078.4, 390×844 emulation, 4× CPU slowdown: median animation-frame interval **16.7 ms**, p95 **33.4 ms** during one shelf transition. Instrumented WebGL draw calls during settled pause and offscreen: **0 per second** in both one-second samples. Raw data and methodology: `screenshots/unified/performance.json`. These are host measurements, not physical-device FPS, GPU timings, memory benchmarks or Lighthouse scores.
+- Visual checks caught and corrected inherited pale desktop navigation, old demo-pill color, overflowing detail columns and a mobile filter panel that concealed the map. The failed drag check also needed the stage brought back into view after clicking the pause control; the gesture itself now passes all five profiles.
+- Remaining release gates: venue photo permissions/exact identity, physical Android/iPhone/Safari checks, production backend write configuration, HTTPS deployment and production QR smartphone scan. See [UNIFIED_EXPERIENCE.md](UNIFIED_EXPERIENCE.md). No public deployment or paid API operation was executed.
+
+## Scroll storytelling — 24 November 2026
+
+- `npm run lint`: passed after implementation. Production build passed with TypeScript checking and 62 generated pages.
+- `npm test`: 18 passed across 9 files, including the new continuous/reversible four-stage timeline tests.
+- Dedicated walkthrough browser suite: 20 passed at 375, 390, 768, 1024 and 1440px (21.3 seconds). Includes forward/reverse stages, intermediate crossfade, fast jumps, retained image nodes, stable height, uncut links, release, keyboard, emulated touch/wheel, reduced motion, landscape and an isolated SSR/no-JavaScript fixture.
+- Final complete browser regression suite: 136 passed, 29 intentionally skipped (1.1 minutes), including the existing accessibility, map, QR, favorites and offline tests. No failures remained in this run.
+- Visual inspection found a clipped museum CTA at 375px; reduced the photo height and added an explicit link-bounds check before the successful suite.
+- The initial full-page no-JavaScript experiment exposed the existing streamed route Loading boundary. The final test isolates the section; full-site JavaScript-free delivery is not claimed. An intermediate-opacity test was also changed to await the animation frame rather than read before it ran.
+- Actual screenshots: `screenshots/journey-v2`. No physical-device, Safari, FPS or field performance result is claimed.
+
+
 ## Final palette, CSP and accessibility hardening — 16 November 2026
 
 Replaced the former green accent system with the original Discover Burgas violet–magenta–cyan stage palette across public pages, maps, route/demo experiences, PWA metadata and application icons. QR output remains high-contrast black and white. Fixed the development-only React `eval()` console error by generating environment-aware CSP: local development permits the React diagnostic capability, while production continues to reject `unsafe-eval`.
