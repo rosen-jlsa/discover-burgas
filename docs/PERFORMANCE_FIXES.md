@@ -52,3 +52,7 @@ For production, configure the same strong, server-only `CONTENT_REVALIDATION_SEC
 - Local PostgreSQL migrations, seed, index catalogue inspection and representative EXPLAIN: passed. Supabase pgTAP suite was extended; pgTAP itself is absent from the standalone local PostgreSQL installation.
 
 The production migration and hosting environment configuration are release steps. This change is prepared for review in a pull request; no production deployment or real visitor performance measurements are included.
+
+## Production migration verification
+
+Supabase recorded `performance_query_indexes` as version `20261226233011`. The migration names in this repository now match the hosted migration history, including the earlier `20261115125012_backend_contracts_and_search` migration. All six production indexes were confirmed valid and ready in `pg_index`. A fresh database also successfully applied the full migration sequence without a hosted-only `rls_auto_enable` helper. GitHub Quality application and database jobs passed for commit `8199d06`.
