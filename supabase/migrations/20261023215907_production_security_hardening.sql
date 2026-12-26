@@ -1,6 +1,13 @@
 -- Production security hardening for public reports and administrative access.
 
-revoke execute on function public.rls_auto_enable() from public, anon, authenticated;
+-- Hosted Supabase may provide this helper; fresh local installations need not.
+do $$
+begin
+  if to_regprocedure('public.rls_auto_enable()') is not null then
+    revoke execute on function public.rls_auto_enable() from public, anon, authenticated;
+  end if;
+end;
+$$;
 revoke execute on function public.submit_issue_report(text, text, text, text) from public, anon, authenticated;
 grant execute on function public.submit_issue_report(text, text, text, text) to service_role;
 
